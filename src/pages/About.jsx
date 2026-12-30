@@ -12,7 +12,7 @@ export default function About() {
         <h1 className="text-poster">We look after the small green parts of a big city</h1>
         <p className="text-[1.15rem] text-muted">Hafana is a lawn care company on North Sheridan Road, a few blocks from the lake.</p>
       </header>
-      <Img {...photos.skylineGreen} priority sizes="100vw" className="h-[40vh] min-h-[260px] w-full lg:h-[62vh]" />
+      <Img {...photos.skylineGreen} priority full className="h-[40vh] min-h-[260px] w-full lg:h-[62vh]" />
       <section aria-labelledby="story" className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-28">
         <h2 id="story" className="text-headline">Built for Chicago lots</h2>
         <div className="grid gap-6 text-[1.15rem]">
@@ -22,7 +22,7 @@ export default function About() {
         </div>
       </section>
       <section aria-labelledby="values" className="on-lake lg:grid lg:grid-cols-[1fr_1.6fr]">
-        <Img {...photos.mowerCheck} sizes="(min-width:1024px) 40vw, 100vw" className="h-80 w-full lg:h-full lg:max-h-[900px]" />
+        <Img {...photos.mowerCheck} className="h-80 w-full lg:h-full lg:max-h-[900px]" />
         <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
           <h2 id="values" className="text-headline">What we stand by</h2>
           <dl className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">

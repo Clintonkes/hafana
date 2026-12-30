@@ -13,7 +13,7 @@ export default function Services() {
       <ul className="wrap grid gap-x-6 gap-y-14 py-16 md:grid-cols-2 lg:gap-x-10 lg:py-24">
         {services.map((s, i) => (
           <Reveal as="li" key={s.slug} className={`group relative ${i % 2 ? 'md:mt-20' : 'md:-mb-20'}`}>
-            <div className="overflow-hidden"><Img {...s.photo} sizes="(min-width:768px) 45vw, 100vw" className="h-64 w-full transition-transform duration-700 group-hover:scale-[1.03] lg:h-[380px]" /></div>
+            <div className="overflow-hidden"><Img {...s.photo} className="h-64 w-full transition-transform duration-700 group-hover:scale-[1.03] lg:h-[380px]" /></div>
             <div className="relative -mt-12 mr-8 bg-paper p-6 lg:-mt-16 lg:mr-16 lg:p-8">
               <h2 className="text-title"><Link to={`/services/${s.slug}`} className="after:absolute after:-inset-x-0 after:inset-y-0 group-hover:text-brick">{s.name}</Link></h2>
               <p className="mt-2 text-muted">{s.line}</p>

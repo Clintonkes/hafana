@@ -70,7 +70,7 @@
   .prose-note > ol { @apply mt-6 grid gap-3; }
 
   /* Scroll reveal: only hides content when JavaScript is running */
-  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease var(--d, 0ms), transform 0.7s ease var(--d, 0ms); }
+  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.35s ease var(--d, 0ms), transform 0.35s ease var(--d, 0ms); }
   .js .reveal.is-in { opacity: 1; transform: none; }
 
   .loader { @apply block h-8 w-48; background: var(--bond); animation: lay-loop 1.2s steps(6, end) infinite; }

@@ -14,7 +14,7 @@ Frontend only: React 18, Vite, React Router, Tailwind CSS, react-helmet-async an
 | Layout | Full-bleed photos with inset panels · top bar navigation · square corners |
 | Motif | Running-bond brickwork: logo, footer course, gallery wall, quote progress, page transition, loader and 404 |
 
-Photos are Pexels images hot-linked from `images.pexels.com`. When the site was built, each was viewed, matched to its alt text, and checked to be unused by every other project in the workspace. They are stock photos, so gallery captions describe ideas and do not claim to show Hafana's own jobs.
+Photos are Pexels images, resized and served from this site (`public/photos`). After adding one to `src/data/photos.js`, run `python3 scripts/build-photos.py`. Each page loads all its photos at once, and the other pages' photos are fetched in the background afterwards. When the site was built, each was viewed, matched to its alt text, and checked to be unused by every other project in the workspace. They are stock photos, so gallery captions describe ideas and do not claim to show Hafana's own jobs.
 
 ## Where things live
 
@@ -52,7 +52,7 @@ npm run lint
 npm run build      # outputs dist/
 ```
 
-`npm run preview` works from the home page. Opening an inner page directly there fails, because assets use relative paths and GitHub Pages' `404.html` redirect is what restores deep links.
+The build writes one HTML file per route, which preloads that page's script and leading photo (`src/data/heroes.js`).
 
 ## Deploy
 

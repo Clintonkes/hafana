@@ -5,8 +5,8 @@ import Img from '@/components/Img';
 import { posts } from '@/data/posts';
 import { site } from '@/config/site';
 import { formatDate } from '@/lib/date';
-import { sized } from '@/lib/img';
-import { absoluteUrl } from '@/lib/paths';
+import { fallbackUrl } from '@/lib/img';
+import { absoluteUrl, SITE_URL } from '@/lib/paths';
 import NotFound from './NotFound';
 
 export default function BlogPost() {
@@ -18,8 +18,8 @@ export default function BlogPost() {
   const org = { '@type': 'Organization', name: site.name };
   return (
     <>
-      <Seo title={p.title} description={p.excerpt} type="article" image={sized(p.photo.src, 1200)}
-        jsonLd={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, image: sized(p.photo.src, 1200), url: absoluteUrl(`/blog/${p.slug}`), author: org, publisher: org }} />
+      <Seo title={p.title} description={p.excerpt} type="article" image={`${SITE_URL}${fallbackUrl(p.photo.src)}`}
+        jsonLd={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, image: `${SITE_URL}${fallbackUrl(p.photo.src)}`, url: absoluteUrl(`/blog/${p.slug}`), author: org, publisher: org }} />
       <article className="bg-paper">
         <header className="grid lg:grid-cols-2">
           <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:min-h-[520px] lg:px-14">
@@ -27,7 +27,7 @@ export default function BlogPost() {
             <h1 className="mt-7 text-poster">{p.title}</h1>
             <p className="mt-5 text-muted"><time dateTime={p.date}>{formatDate(p.date)}</time>, {p.minutes} minute read</p>
           </div>
-          <div className="relative h-72 lg:h-auto"><Img {...p.photo} priority sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" /></div>
+          <div className="relative h-72 lg:h-auto"><Img {...p.photo} priority className="absolute inset-0 h-full w-full" /></div>
         </header>
         <div className="prose-note mx-auto max-w-[44rem] px-5 py-14 text-[1.12rem] sm:px-8 lg:py-20"><Body /></div>
       </article>

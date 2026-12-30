@@ -16,7 +16,7 @@ export default function ServiceDetail() {
   return (
     <>
       <Seo title={`${s.name} in Chicago`} description={`${s.line} ${s.seasonNote}`} jsonLd={{ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.line, url: absoluteUrl(`/services/${s.slug}`), areaServed: site.areaServed, provider: { '@id': `${SITE_URL}/#business` } }} />
-      <Img {...s.photo} priority sizes="100vw" className="h-[38vh] min-h-[260px] w-full lg:h-[56vh]" />
+      <Img {...s.photo} priority full className="h-[38vh] min-h-[260px] w-full lg:h-[56vh]" />
       <div className="wrap relative grid gap-12 pb-20 lg:grid-cols-[1.7fr_1fr] lg:gap-16 lg:pb-28">
         <div>
           <header className="-mx-5 bg-limestone px-5 pt-10 sm:-mx-8 sm:px-8 lg:-ml-12 lg:-mt-24 lg:mr-0 lg:px-12 lg:pt-12">
@@ -28,7 +28,7 @@ export default function ServiceDetail() {
           <ol className="mt-7">
             {s.steps.map(([t, d], n) => <Reveal as="li" key={t} className="grid grid-cols-[3.5rem_1fr] border-t border-rule py-6"><span aria-hidden="true" className="font-display text-[1.9rem] leading-none text-brick">{n + 1}</span><div><h3 className="text-[1.45rem] leading-tight">{t}</h3><p className="mt-2 text-muted">{d}</p></div></Reveal>)}
           </ol>
-          <Img {...s.second} sizes="(min-width:1024px) 55vw, 100vw" className="mt-8 h-72 w-full lg:h-[420px]" />
+          <Img {...s.second} className="mt-8 h-72 w-full lg:h-[420px]" />
         </div>
         <aside aria-label="Service summary" className="self-start bg-paper p-7 lg:sticky lg:top-28 lg:mt-12 lg:p-9">
           <h2 className="text-title">What you get</h2>
@@ -40,7 +40,7 @@ export default function ServiceDetail() {
       </div>
       <section aria-labelledby="also" className="on-dark py-16 lg:py-20">
         <div className="wrap"><h2 id="also" className="text-title">Other services</h2>
-          <ul className="mt-7 grid gap-3 md:grid-cols-3">{others.map((o) => <li key={o.slug} className="group relative"><Img {...o.photo} alt="" sizes="(min-width:768px) 30vw, 100vw" className="h-48 w-full" /><Link to={`/services/${o.slug}`} className="block bg-paper px-5 py-4 font-display text-[1.3rem] text-graphite after:absolute after:inset-0 group-hover:text-brick">{o.name}</Link></li>)}</ul>
+          <ul className="mt-7 grid gap-3 md:grid-cols-3">{others.map((o) => <li key={o.slug} className="group relative"><Img {...o.photo} alt="" className="h-48 w-full" /><Link to={`/services/${o.slug}`} className="block bg-paper px-5 py-4 font-display text-[1.3rem] text-graphite after:absolute after:inset-0 group-hover:text-brick">{o.name}</Link></li>)}</ul>
         </div>
       </section>
     </>

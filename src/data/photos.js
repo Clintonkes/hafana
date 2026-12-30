@@ -1,12 +1,11 @@
-import { pexels } from '@/lib/img';
-
 /**
- * Every photo on the site. Each one was viewed, matched to its alt text, and
- * checked to be unused by every other site in this workspace.
+ * Every photo on the site, by name: Pexels ID, then alt text. Each was viewed
+ * and checked to be unused by every other site in this workspace. After a
+ * change, run scripts/build-photos.py to make the files.
  */
-const p = (id, alt) => ({ src: pexels(id), alt });
+const p = (id, alt) => ({ id, alt });
 
-export const photos = {
+const list = {
   mowGolden: p(6728922, 'Push mower throwing up clippings as it crosses a sunlit lawn'),
   mowGarden: p(5163432, 'Man in an apron pushing a mower across a lawn beside a stone wall'),
   mowerCheck: p(5163431, 'Man in work gloves crouching to check a mower engine on the grass'),
@@ -40,3 +39,5 @@ export const photos = {
   stoneSteps: p(9026779, 'Mossy stone steps climbing to a clipped hedge and a large stone house'),
   skylineGreen: p(2852127, 'Chicago skyline above the treetops of Lincoln Park'),
 };
+
+export const photos = Object.fromEntries(Object.entries(list).map(([name, { alt }]) => [name, { src: name, alt }]));

@@ -151,7 +151,7 @@ export default function Quote() {
     return (
       <section className="lg:grid lg:min-h-[80vh] lg:grid-cols-[1fr_1.5fr]">
         {seo}
-        <Img {...photos.brickHouse} sizes="(min-width:1024px) 40vw, 100vw" className="h-60 w-full lg:h-full" />
+        <Img {...photos.brickHouse} className="h-60 w-full lg:h-full" />
         <div className="px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
           <h1 ref={headRef} tabIndex={-1} className="text-poster outline-none">Thank you, {v.name.trim().split(' ')[0]}</h1>
           <p className="mt-5 max-w-xl text-[1.15rem] text-muted">Your reference is <strong className="text-graphite">{reference}</strong>. The next step is a look at the yard, and we will use {v.phone} to arrange it.</p>

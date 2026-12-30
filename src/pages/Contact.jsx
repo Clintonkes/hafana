@@ -78,7 +78,7 @@ export default function Contact() {
             <div className="grid gap-1 border-y border-white/25 py-5 sm:grid-cols-[6rem_1fr]"><dt className="text-ash">Hours</dt><dd><ul className="grid max-w-sm gap-1.5">{site.hours.map((h) => <li key={h.label} className="flex justify-between gap-6"><span>{h.label}</span><span>{h.value}</span></li>)}</ul></dd></div>
           </dl>
         </section>
-        <div className="relative h-72 lg:h-auto"><Img {...photos.stoneSteps} priority sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" /></div>
+        <div className="relative h-72 lg:h-auto"><Img {...photos.stoneSteps} priority className="absolute inset-0 h-full w-full" /></div>
       </div>
       <div className="relative">
         <figure className="relative h-[320px] sm:h-[420px] lg:h-[760px]"><AreaMap /><figcaption className="absolute bottom-0 left-0 bg-paper px-4 py-2 text-[0.95rem]">Sketch map, not to scale</figcaption></figure>

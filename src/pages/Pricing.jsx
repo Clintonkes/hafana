@@ -23,7 +23,7 @@ export default function Pricing() {
     <>
       <Seo title="How pricing works" description="How Hafana LLC prices lawn care in Chicago: one visit, a regular round or a project, and what makes a quote go up or down." />
       <header className="relative lg:flex lg:min-h-[520px] lg:items-center">
-        <Img {...photos.roofPlan} priority sizes="(min-width:1024px) 55vw, 100vw" className="h-64 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[55%]" />
+        <Img {...photos.roofPlan} priority className="h-64 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[55%]" />
         <div className="relative bg-limestone px-5 py-12 sm:px-8 lg:w-[56%] lg:py-16 lg:pl-12 lg:pr-14 2xl:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]"><h1 className="text-poster">A fair price starts with a proper look</h1><p className="mt-6 max-w-xl text-[1.15rem] text-muted">Two yards the same size can be very different jobs. We see yours first, then give you a written price with each job on its own line.</p></div>
       </header>
       <section aria-labelledby="compare" className="bg-paper py-16 lg:py-24">

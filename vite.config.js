@@ -1,7 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { site, routes } from './src/config/site.js';
+import { heroes, partHeroes } from './src/data/heroes.js';
+import { SIZES, srcSet } from './src/lib/img.js';
 
 /**
  * Canonical origin for SEO files and meta tags. The deploy workflow sets
@@ -37,12 +41,45 @@ function seoFiles() {
   };
 }
 
+/** Which page component each route uses, to preload its script. */
+const pageFor = (route) =>
+  ({ '/': null, '/about': 'About', '/services': 'Services', '/pricing': 'Pricing', '/gallery': 'Gallery', '/faq': 'Faq', '/blog': 'Blog', '/quote': 'Quote', '/contact': 'Contact' })[route] ??
+  (route.startsWith('/services/') ? 'ServiceDetail' : route.startsWith('/blog/') ? 'BlogPost' : null);
+
+/**
+ * Writes one HTML file per route, each preloading that page's script and its
+ * leading photo, so opening any address loads everything together with no
+ * redirect. 404.html is the same app, which then shows the Not Found page.
+ */
+function pageHtml() {
+  return {
+    name: 'hafana-page-html',
+    apply: 'build',
+    async writeBundle(options, bundle) {
+      const base = await readFile(join(options.dir, 'index.html'), 'utf8');
+      const chunks = Object.values(bundle).filter((c) => c.type === 'chunk');
+      const write = async (file, head) => {
+        const out = join(options.dir, file);
+        await mkdir(dirname(out), { recursive: true });
+        await writeFile(out, base.replace('</title>', `</title>${head}`));
+      };
+      await write('404.html', '');
+      for (const route of routes) {
+        const page = pageFor(route);
+        const chunk = page && chunks.find((c) => c.facadeModuleId?.endsWith(`/pages/${page}.jsx`));
+        const scripts = chunk ? [chunk.fileName, ...chunk.imports].map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}" />`).join('') : '';
+        const photo = heroes[route] || partHeroes[route];
+        const image = photo
+          ? `\n    <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${srcSet(photo)}" imagesizes="${heroes[route] ? SIZES.full : SIZES.part}" />`
+          : '';
+        await write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, image + scripts);
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  // Relative asset paths: the same build works at the domain root and under
-  // /hafana/ on github.io. public/404.html always lands visitors on the
-  // base index.html, so relative URLs resolve correctly on deep links.
-  base: './',
-  plugins: [react(), seoFiles()],
+  plugins: [react(), seoFiles(), pageHtml()],
   define: {
     'import.meta.env.VITE_SITE_URL': JSON.stringify(SITE_URL),
   },

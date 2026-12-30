@@ -31,7 +31,7 @@ export default {
         lay: { '0%': { clipPath: 'inset(0 100% 0 0)' }, '60%': { clipPath: 'inset(0 0 0 0)', opacity: '1' }, '100%': { opacity: '0' } },
       },
       animation: {
-        rise: 'rise 0.6s cubic-bezier(0.2,0.8,0.2,1) both',
+        rise: 'rise 0.3s cubic-bezier(0.2,0.8,0.2,1) both',
         fade: 'fade 0.35s ease-out both',
         lay: 'lay 0.9s steps(14, end) both',
       },

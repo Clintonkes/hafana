@@ -25,7 +25,7 @@ export default function Gallery() {
         {items.map((g, i) => (
           <li key={g.title} className={all ? BOND[i % 7] : 'lg:col-span-4'}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`Open photo: ${g.title}. ${g.alt}`} className="group relative block h-64 w-full animate-fade overflow-hidden focus-visible:outline-offset-[-6px] focus-visible:outline-white lg:h-80">
-              <Img src={g.src} alt="" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="h-full w-full transition-transform duration-700 group-hover:scale-105" />
+              <Img src={g.src} alt="" className="h-full w-full transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute bottom-0 left-0 bg-paper px-4 py-2.5 text-left font-display text-[1.15rem] leading-tight group-hover:bg-brick group-hover:text-paper">{g.title}</span>
             </button>
           </li>

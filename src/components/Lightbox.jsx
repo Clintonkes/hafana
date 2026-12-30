@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useFocusTrap, useScrollLock } from '@/lib/hooks';
-import { sized } from '@/lib/img';
+import { fallbackUrl, srcSet } from '@/lib/img';
 
 /** Full-screen photo viewer with keyboard arrows, focus trap and a counter. */
 export default function Lightbox({ items, index, onClose, onIndex }) {
@@ -42,7 +42,10 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="max-h-full max-w-full animate-fade object-contain" />
+        <picture key={item.src} className="contents">
+          <source type="image/avif" srcSet={srcSet(item.src)} sizes="(min-width: 1024px) 80vw, 100vw" />
+          <img src={fallbackUrl(item.src)} alt={item.alt} className="max-h-full max-w-full animate-fade object-contain" />
+        </picture>
         <button
           type="button"
           onClick={() => onIndex((index - 1 + items.length) % items.length)}
