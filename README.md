@@ -10,7 +10,7 @@ Frontend only: React 18, Vite, React Router, Tailwind CSS, react-helmet-async an
 | --- | --- |
 | Identity | Calm and photo-led, after Chicago greystones and brick-edged lawns |
 | Palette | Graphite `#1C2022` · Limestone `#E6E7E3` (canvas) · Paper `#FFFFFF` · Lake `#2F4A55` · **Brick `#B0361F`** (the bold accent) |
-| Type | Marcellus (display) + Red Hat Text (body) |
+| Type | Marcellus (display) + Red Hat Text (body), both served from `public/fonts` |
 | Layout | Full-bleed photos with inset panels · top bar navigation · square corners |
 | Motif | Running-bond brickwork: logo, footer course, gallery wall, quote progress, page transition, loader and 404 |
 
@@ -52,7 +52,7 @@ npm run lint
 npm run build      # outputs dist/
 ```
 
-The build writes one HTML file per route, which preloads that page's script and leading photo (`src/data/heroes.js`).
+The build writes one HTML file per route, which preloads that page's script and photos (`src/data/pagePhotos.js`: update it when a page's photos change).
 
 ## Deploy
 

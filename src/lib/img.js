@@ -1,7 +1,7 @@
 /**
  * Photo files live in public/photos, built by scripts/build-photos.py.
  * Only two `sizes` values exist, so a photo has the same address wherever it is
- * used and one fetched in advance is always reused. Node loads this file too.
+ * used and one fetched in advance is always reused. The build loads this file too.
  */
 const WIDTHS = [640, 828, 1200, 1760];
 

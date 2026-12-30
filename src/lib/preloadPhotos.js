@@ -1,4 +1,5 @@
-import { heroes } from '@/data/heroes';
+import { routes } from '@/config/site';
+import { pagePhotos } from '@/data/pagePhotos';
 import { photos } from '@/data/photos';
 import { SIZES, srcSet } from '@/lib/img';
 
@@ -21,7 +22,8 @@ export function preloadPhotos() {
   const run = () => {
     // Older browsers use the WebP fallback; fetching AVIF for them is a waste.
     if (![...document.images].some((i) => i.currentSrc.endsWith('.avif'))) return;
-    Object.values(heroes).forEach((name) => fetchPhoto(name, SIZES.full));
+    const full = new Set(routes.flatMap((route) => pagePhotos(route).full));
+    full.forEach((name) => fetchPhoto(name, SIZES.full));
     Object.values(photos).forEach((p) => fetchPhoto(p.src, SIZES.part));
   };
   const soon = () => setTimeout(run, 300);

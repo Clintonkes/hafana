@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { site, routes } from './src/config/site.js';
-import { heroes, partHeroes } from './src/data/heroes.js';
+import { pagePhotos } from './src/data/pagePhotos.js';
 import { SIZES, srcSet } from './src/lib/img.js';
 
 /**
@@ -47,8 +47,8 @@ const pageFor = (route) =>
   (route.startsWith('/services/') ? 'ServiceDetail' : route.startsWith('/blog/') ? 'BlogPost' : null);
 
 /**
- * Writes one HTML file per route, each preloading that page's script and its
- * leading photo, so opening any address loads everything together with no
+ * Writes one HTML file per route, each preloading that page's script and all
+ * its photos, so opening any address loads everything together with no
  * redirect. 404.html is the same app, which then shows the Not Found page.
  */
 function pageHtml() {
@@ -68,10 +68,10 @@ function pageHtml() {
         const page = pageFor(route);
         const chunk = page && chunks.find((c) => c.facadeModuleId?.endsWith(`/pages/${page}.jsx`));
         const scripts = chunk ? [chunk.fileName, ...chunk.imports].map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}" />`).join('') : '';
-        const photo = heroes[route] || partHeroes[route];
-        const image = photo
-          ? `\n    <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${srcSet(photo)}" imagesizes="${heroes[route] ? SIZES.full : SIZES.part}" />`
-          : '';
+        const { full, part } = pagePhotos(route);
+        const image = [...full.map((n) => [n, SIZES.full]), ...part.map((n) => [n, SIZES.part])]
+          .map(([name, sizes], i) => `\n    <link rel="preload" as="image" type="image/avif" fetchpriority="${i ? 'low' : 'high'}" imagesrcset="${srcSet(name)}" imagesizes="${sizes}" />`)
+          .join('');
         await write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, image + scripts);
       }
     },
