@@ -1,49 +1,28 @@
 import { useId, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
-/**
- * Accessible accordion: each question is a button with aria-expanded that
- * controls a labelled region. Several items may be open at once.
- */
-export function AccordionItem({ q, a, defaultOpen = false, dark = false, headingLevel = 3 }) {
+/** One question. The button controls a labelled region; several can be open. */
+export function AccordionItem({ q, a, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
-  const H = `h${headingLevel}`;
   return (
-    <div
-      className={`rounded-[16px] border-2 transition-colors ${
-        dark ? (open ? 'border-dandelion bg-bay-2' : 'border-line-dark') : open ? 'border-bay bg-cream' : 'border-line bg-cream/60'
-      }`}
-    >
-      <H className="font-sans">
+    <div className="border-b-2 border-oxblood/20">
+      <h3 className="!font-sans !normal-case !leading-snug">
         <button
           type="button"
           id={`${id}-q`}
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={() => setOpen((v) => !v)}
-          className={`flex w-full items-start justify-between gap-5 rounded-[14px] px-5 py-4 text-left text-[1.08rem] font-bold leading-snug sm:px-6 sm:py-5 sm:text-[1.15rem] ${
-            dark ? 'hover:text-dandelion' : 'hover:text-clover'
-          }`}
+          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[1.15rem] font-bold hover:text-moss sm:text-[1.25rem]"
         >
-          <span>{q}</span>
-          <span
-            aria-hidden="true"
-            className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
-              open ? 'bg-dandelion text-bay' : dark ? 'bg-bay text-butter' : 'bg-bay text-butter'
-            }`}
-          >
-            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+          {q}
+          <span aria-hidden="true" className={`grid h-10 w-14 shrink-0 place-items-center rounded-full transition-colors ${open ? 'bg-grass text-oxblood' : 'bg-oxblood text-chalk'}`}>
+            <Plus className={`h-5 w-5 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
           </span>
         </button>
-      </H>
-      <div
-        id={`${id}-a`}
-        role="region"
-        aria-labelledby={`${id}-q`}
-        hidden={!open}
-        className={`max-w-2xl px-5 pb-6 text-[1.02rem] leading-relaxed sm:px-6 ${dark ? 'text-mist' : 'text-muted'}`}
-      >
+      </h3>
+      <div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} hidden={!open} className="max-w-2xl pb-7 text-[1.08rem] text-muted">
         {a}
       </div>
     </div>

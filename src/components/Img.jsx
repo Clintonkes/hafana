@@ -2,22 +2,13 @@ import { useState } from 'react';
 import { sized, srcSet } from '@/lib/img';
 
 /**
- * Responsive Pexels photo. Lazy by default; pass priority for above-the-fold
- * images. If a photo ever fails to load it becomes a dotted butter panel with the spray rings with
- * the same accessible name, so the layout never shows a broken image.
+ * Responsive photo, lazy by default. If it ever fails to load, a striped turf
+ * panel with the same accessible name takes its place.
  */
-export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
+export default function Img({ src, alt, sizes = '100vw', className = '', priority = false }) {
   const [failed, setFailed] = useState(false);
-  if (!src || failed) {
-    return (
-      <div
-        role={alt ? 'img' : undefined}
-        aria-label={alt || undefined}
-        aria-hidden={alt ? undefined : true}
-        style={style}
-        className={`rings dots bg-meadow ${className}`}
-      />
-    );
+  if (failed) {
+    return <div role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} className={`turf ${className}`} />;
   }
   return (
     <img
@@ -25,14 +16,11 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       srcSet={srcSet(src)}
       sizes={sizes}
       alt={alt}
-      width={width}
-      height={height}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchpriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
-      style={style}
-      className={`bg-meadow object-cover ${className}`}
+      className={`bg-blush object-cover ${className}`}
     />
   );
 }

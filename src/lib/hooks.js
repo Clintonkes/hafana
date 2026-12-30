@@ -47,37 +47,6 @@ export function useReveal() {
   return ref;
 }
 
-/** True when the business is open right now, in the business's own time zone. */
-export function useOpenNow(hours, timeZone) {
-  const [state, setState] = useState(() => computeOpen(hours, timeZone));
-  useEffect(() => {
-    const t = setInterval(() => setState(computeOpen(hours, timeZone)), 60_000);
-    return () => clearInterval(t);
-  }, [hours, timeZone]);
-  return state;
-}
-
-function computeOpen(hours, timeZone) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date());
-    const get = (t) => parts.find((p) => p.type === t)?.value;
-    const day = get('weekday').slice(0, 2);
-    const mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
-    const today = hours.find((h) => h.days.includes(day));
-    if (!today?.open) return { open: false, today };
-    const toMin = (s) => parseInt(s.slice(0, 2), 10) * 60 + parseInt(s.slice(3), 10);
-    return { open: mins >= toMin(today.open) && mins < toMin(today.close), today };
-  } catch {
-    return { open: false, today: null };
-  }
-}
-
 /** Locks page scroll while `active` (mobile menu, lightbox). */
 export function useScrollLock(active) {
   useEffect(() => {

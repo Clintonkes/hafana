@@ -15,7 +15,7 @@ const { simulatedDelayMs, referencePrefix } = site.formSettings;
  * @param {object} payload            the validated form values
  */
 export async function submitForm(type, payload) {
-  if (import.meta.env.DEV) console.info(`[NancyKJ] ${type} form (placeholder submit, nothing is sent)`, payload);
+  if (import.meta.env.DEV) console.info(`[Hafana] ${type} form (placeholder submit, nothing is sent)`, payload);
   await new Promise((resolve) => setTimeout(resolve, simulatedDelayMs));
   return {
     reference: `${referencePrefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`,

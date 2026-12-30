@@ -1,151 +1,83 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Minus } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { CtaBand, Eyebrow, PageHead, Reveal, SectionHead } from '@/components/ui';
-import { planRows, plans, priceFactors } from '@/data/content';
+import Img from '@/components/Img';
+import { CallButton, QuoteLink, Reveal } from '@/components/ui';
+import { photos } from '@/data/photos';
 
-function Cell({ v, featured }) {
-  if (v === true)
-    return (
-      <span className={`mx-auto grid h-8 w-8 place-items-center rounded-full ${featured ? 'bg-dandelion text-bay' : 'bg-meadow text-clover'}`}>
-        <Check className="h-4 w-4" aria-hidden="true" />
-        <span className="sr-only">Included</span>
-      </span>
-    );
-  if (v === false)
-    return (
-      <span className="mx-auto grid h-8 w-8 place-items-center text-muted/60">
-        <Minus className="h-4 w-4" aria-hidden="true" />
-        <span className="sr-only">Not included</span>
-      </span>
-    );
-  return <span className={`text-[0.93rem] font-semibold ${featured ? 'text-butter' : ''}`}>{v}</span>;
-}
+const ways = ['One visit', 'Regular round', 'Project'];
+const rows = [
+  ['Best for', 'A yard that got ahead of you, or a tidy-up before guests', 'Keeping grass and edges in shape all season', 'Fixing or planting something once, properly'],
+  ['Typical jobs', 'Overgrown mow, leaf cleanup, hedge trim', 'Mowing, edging and parkway care', 'Seed or sod repair, new beds'],
+  ['How often', 'Once', 'Weekly or every two weeks while the grass is growing', 'One or more planned days'],
+  ['How it is priced', 'A price for the visit', 'A price per visit', 'A price for the whole job, with materials listed'],
+  ['What moves the price', 'How long the grass is and how much debris there is', 'Lawn size, gate access and how often we come', 'Soil condition, area and the plants or turf you choose'],
+];
+const factors = [
+  ['Getting in', 'A mower that rolls through an alley gate is quick. One that has to be carried down a gangway and up four steps is not.'],
+  ['What is there now', 'Knee-high grass, thick ivy or two years of leaves take longer on the first visit than on any visit after it.'],
+  ['Corners and obstacles', 'A plain rectangle is fast. Trees, swing sets, posts and raised beds all need trimming by hand.'],
+  ['What leaves the yard', 'Clippings can stay and feed the lawn. Branches and heavy leaves may need to be bagged or taken away.'],
+];
 
 export default function Pricing() {
   return (
     <>
-      <Seo
-        title="How Pricing Works"
-        description="How NancyKJ prices lawn care in Sandusky, Ohio: a free look at the yard, a written quote by season, and a comparison of mowing route, Season Keeper and single visits."
-      />
-      <PageHead
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Pricing' }]}
-        eyebrow="How pricing works"
-        title="Priced for your yard, not an average one."
-        intro="Two lawns the same size can take very different time. So every price starts with a free look at the yard and ends with a written quote, set out season by season."
-        aside={
-          <div className="ticket rounded-[22px] bg-cream p-6 shadow-[0_20px_40px_-30px_rgba(20,49,58,0.8)]" style={{ '--notch': '12px' }}>
-            <p className="eyebrow text-clay">Every quote</p>
-            <ul className="drop-list mt-4 space-y-2.5">
-              <li>Starts with a free walk-through</li>
-              <li>Comes in writing before any work</li>
-              <li>Lists each job with its season</li>
-              <li>Changes only if you change what’s asked</li>
-            </ul>
-          </div>
-        }
-      />
-
-      {/* Comparison */}
-      <section aria-labelledby="compare-title" className="py-16 md:py-24">
-        <div className="frame">
-          <SectionHead eyebrow="Three rhythms" id="compare-title" title="Pick how involved you want us to be." intro="All three come with the same free look and written quote. The difference is how much of the lawn year is covered." />
-
-          <Reveal className="relative mt-12 overflow-x-auto rounded-[26px] border-2 border-bay bg-cream">
-            <table className="w-full min-w-[46rem] border-collapse text-left">
-              <caption className="sr-only">What each service rhythm includes</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="w-[38%] p-6 align-bottom">
-                    <span className="eyebrow text-clay">Included</span>
-                  </th>
-                  {plans.map((p) => (
-                    <th key={p.id} scope="col" className={`p-6 align-bottom ${p.featured ? 'on-dark' : ''}`}>
-                      {p.featured && <span className="stamp mb-3 bg-dandelion text-bay">Most of the work</span>}
-                      <span className="block font-display text-[1.45rem] font-normal leading-tight">{p.name}</span>
-                      <span className={`mt-1.5 block text-[0.92rem] font-normal ${p.featured ? 'text-mist' : 'text-muted'}`}>{p.tagline}</span>
-                    </th>
-                  ))}
+      <Seo title="How pricing works" description="How Hafana LLC prices lawn care in Chicago: one visit, a regular round or a project, and what makes a quote go up or down." />
+      <header className="wrap grid items-end gap-8 pt-12 lg:pt-16 xl:grid-cols-[1.4fr_1fr]">
+        <h1 className="text-poster">Priced by the yard you have</h1>
+        <p className="max-w-lg pb-2 text-[1.2rem]">Two lots the same size can be very different jobs, so we look first and price second. Here is how it works.</p>
+      </header>
+      <section aria-labelledby="compare" className="wrap py-14 lg:py-20">
+        <h2 id="compare" className="text-title">Three ways to book</h2>
+        {/* Table from 768px up */}
+        <div className="on-chalk mt-8 hidden overflow-hidden rounded-[2.5rem] md:block">
+          <table className="w-full table-fixed border-collapse text-left">
+            <caption className="sr-only">Comparison of one visit, a regular round and a project</caption>
+            <thead>
+              <tr className="bg-oxblood text-chalk">
+                <th scope="col" className="w-[19%] p-6"><span className="sr-only">Detail</span></th>
+                {ways.map((w) => <th key={w} scope="col" className="p-6 font-display text-[1.9rem] font-extrabold uppercase leading-none">{w}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([h, ...cells]) => (
+                <tr key={h} className="border-t-2 border-oxblood/15 align-top">
+                  <th scope="row" className="p-6 font-bold">{h}</th>
+                  {cells.map((c, i) => <td key={c} className={`p-6 ${i === 1 ? 'bg-sprout' : ''}`}>{c}</td>)}
                 </tr>
-              </thead>
-              <tbody>
-                {planRows.map((r) => (
-                  <tr key={r.label} className="border-t border-dashed border-line">
-                    <th scope="row" className="px-6 py-4 font-semibold">
-                      {r.label}
-                    </th>
-                    {plans.map((p) => (
-                      <td key={p.id} className={`px-6 py-4 text-center ${p.featured ? 'bg-bay' : ''}`}>
-                        <Cell v={r[p.id]} featured={p.featured} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-                <tr className="border-t-2 border-bay">
-                  <th scope="row" className="px-6 py-5 font-semibold">
-                    Visit rhythm
-                  </th>
-                  {plans.map((p) => (
-                    <td key={p.id} className={`px-6 py-5 text-center text-[0.93rem] ${p.featured ? 'bg-bay text-butter' : 'text-muted'}`}>
-                      {p.rhythm}
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </Reveal>
-          <p className="mt-4 text-[0.95rem] text-muted">Scroll the table sideways on a small screen.</p>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-8 grid gap-5 md:hidden">
+          {ways.map((w, i) => (
+            <div key={w} className="on-chalk rounded-[2rem] p-6">
+              <h3 className="text-[2.1rem]">{w}</h3>
+              <dl className="mt-4 grid gap-4">{rows.map((r) => <div key={r[0]}><dt className="font-bold">{r[0]}</dt><dd className="text-muted">{r[i + 1]}</dd></div>)}</dl>
+            </div>
+          ))}
         </div>
       </section>
-
-      {/* Price factors */}
-      <section aria-labelledby="factors-title" className="on-dark rings-light py-16 md:py-24">
-        <div className="frame">
-          <SectionHead dark eyebrow="What moves the number" id="factors-title" title="Six things we look at on the walk-through." />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {priceFactors.map((f, i) => (
-              <Reveal as="li" key={f.title} delay={i * 60} className="ticket rounded-[20px] bg-bay-2 p-6" style={{ '--notch': '10px' }}>
-                <span className="num text-[1.1rem] text-dandelion">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 font-sans text-[1.15rem] font-bold">{f.title}</h3>
-                <p className="mt-2 text-mist">{f.text}</p>
-              </Reveal>
-            ))}
+      <section aria-labelledby="factors" className="on-dark grid xl:grid-cols-[1fr_1.5fr]">
+        <div className="relative h-72 xl:h-auto"><Img {...photos.roofPlan} sizes="(min-width:1280px) 35vw, 100vw" className="absolute inset-0 h-full w-full xl:rounded-r-full" /></div>
+        <div className="px-5 py-16 sm:px-8 xl:px-16 xl:py-24">
+          <h2 id="factors" className="text-headline">What we look at</h2>
+          <dl className="mt-10 grid gap-9 md:grid-cols-2">
+            {factors.map(([t, d]) => <Reveal key={t}><dt className="font-display text-[1.9rem] font-bold uppercase leading-none text-grass">{t}</dt><dd className="mt-3 text-rose">{d}</dd></Reveal>)}
+          </dl>
+        </div>
+      </section>
+      <section className="wrap grid gap-8 py-20 xl:grid-cols-2">
+        <h2 className="text-headline">Want a lower number?</h2>
+        <div>
+          <ul className="stations grid gap-4 text-[1.1rem]">
+            <li>Clear toys, hoses and furniture off the grass before we arrive.</li>
+            <li>Let clippings stay on the lawn. It is better for the soil too.</li>
+            <li>Start before the grass is long. The first cut is the slow one.</li>
+            <li>Choose only the lines you want. Each job on the quote stands alone.</li>
           </ul>
+          <div className="mt-8 flex flex-wrap gap-3"><QuoteLink>Ask for a price</QuoteLink><CallButton /></div>
         </div>
       </section>
-
-      {/* Quote journey */}
-      <section aria-labelledby="journey-title" className="py-16 md:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <Eyebrow className="text-clay">Getting a number</Eyebrow>
-            <h2 id="journey-title" className="mt-4 text-title">
-              From question to written quote.
-            </h2>
-            <Link to="/quote" className="btn-primary mt-8">
-              Start the lawn planner <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-          </div>
-          <ol className="relative space-y-8 border-l-2 border-dashed border-bay/30 pl-8">
-            {[
-              ['Tell us the basics', 'The planner asks about size, condition and the jobs you’re after. Takes about three minutes.'],
-              ['We look at the lawn', 'A free walk-through, with you or without. We measure, note obstacles and check the grass and soil.'],
-              ['You get it in writing', 'A quote that lists each job, when it happens and what it costs. Nothing starts until you say so.'],
-            ].map(([t, d], i) => (
-              <Reveal as="li" key={t} delay={i * 90} className="relative">
-                <span aria-hidden="true" className="absolute -left-[2.85rem] top-0 grid h-9 w-9 place-items-center rounded-full border-2 border-bay bg-dandelion font-display">
-                  {i + 1}
-                </span>
-                <h3 className="font-sans text-[1.2rem] font-bold">{t}</h3>
-                <p className="mt-1.5 text-muted">{d}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <CtaBand variant="ticket" title="Get your number." text="Free look, written quote, no obligation." />
     </>
   );
 }

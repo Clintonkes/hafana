@@ -1,176 +1,110 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { site } from '@/config/site';
 import { useFocusTrap, useScrollLock, useStoredState } from '@/lib/hooks';
 import Logo from './Logo';
 
-/** Thin dismissible strip above the navigation. */
+/** Dismissible strip at the top of the content column. */
 export function AnnouncementBar() {
   const { announcement: a } = site;
-  const [hidden, setHidden] = useStoredState(`nkj-announce-${a.id}`, false);
+  const [hidden, setHidden] = useStoredState(`hafana-announce-${a.id}`, false);
   if (hidden) return null;
   return (
-    <div className="on-dark relative z-[51] !bg-clover text-[0.92rem]">
-      <div className="frame flex min-h-[44px] items-center justify-center gap-3 py-2 pr-12 text-center">
-        <span aria-hidden="true" className="eyebrow hidden !gap-0 sm:inline-flex" />
-        <p>
-          {a.text}{' '}
-          <Link to={a.href} className="whitespace-nowrap font-bold text-dandelion underline decoration-2 underline-offset-4 hover:text-butter">
-            {a.linkLabel}
-          </Link>
-        </p>
-        <button
-          type="button"
-          onClick={() => setHidden(true)}
-          className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-butter/80 hover:bg-bay/30 hover:text-butter sm:right-4"
-          aria-label="Dismiss announcement"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
+    <div className="relative bg-grass py-2.5 pl-5 pr-14 text-center text-[0.98rem] font-semibold">
+      {a.text}{' '}
+      <Link to={a.href} className="underline decoration-2 underline-offset-4 hover:no-underline">{a.linkLabel}</Link>
+      <button type="button" onClick={() => setHidden(true)} aria-label="Dismiss announcement" className="absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full hover:bg-oxblood hover:text-chalk">
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
     </div>
   );
 }
 
-function DesktopLink({ to, children }) {
+/** Navigation drawn as a route: one line, a station per page. */
+function RouteNav({ large = false, label }) {
   return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        `relative inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[0.98rem] font-semibold transition-colors ${
-          isActive ? 'bg-bay text-butter' : 'text-bay hover:bg-meadow'
-        }`
-      }
-    >
-      {children}
-    </NavLink>
+    <nav aria-label={label} className="relative">
+      <span aria-hidden="true" className={`absolute bottom-5 top-5 rounded-full bg-grass ${large ? 'left-[10px] w-2.5' : 'left-[8px] w-2'}`} />
+      <ul>
+        {site.nav.map((n) => (
+          <li key={n.href}>
+            <NavLink
+              to={n.href}
+              end={n.href === '/'}
+              className={({ isActive }) =>
+                `group relative flex items-center gap-4 font-display font-bold uppercase leading-none tracking-[0.015em] ${
+                  large ? 'min-h-[54px] text-[2.1rem]' : 'min-h-[42px] text-[1.38rem]'
+                } ${isActive ? 'text-grass' : 'text-chalk hover:text-grass'}`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 rounded-full border-chalk transition-colors ${large ? 'h-[30px] w-[30px] border-[6px]' : 'h-6 w-6 border-[5px]'} ${isActive ? 'bg-grass' : 'bg-oxblood group-hover:bg-grass'}`}
+                  />
+                  {n.label}
+                </>
+              )}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
+/** Side rail on desktop, sticky bar with a full-screen route menu below that. */
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef(null);
   const { pathname } = useLocation();
-
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
   useScrollLock(open);
   useFocusTrap(panelRef, open, () => setOpen(false));
 
-  const left = site.nav.slice(0, 4);
-  const right = site.nav.slice(4);
-
   return (
     <>
-      <a href="#main" className="btn-bay sr-only z-[80] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="btn-grass sr-only z-[80] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-7 focus:py-3">
         Skip to content
       </a>
-      <header
-        className={`sticky top-0 z-50 bg-butter/95 backdrop-blur transition-shadow duration-300 ${
-          scrolled ? 'shadow-[0_14px_30px_-22px_rgba(20,49,58,0.6)]' : ''
-        }`}
-      >
-        <div className={`frame grid grid-cols-[1fr_auto] items-center gap-4 transition-[padding] duration-300 xl:grid-cols-[1fr_auto_1fr] ${scrolled ? 'py-2' : 'py-3.5'}`}>
-          <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center gap-1">
-              {left.map((n) => (
-                <li key={n.href}>
-                  <DesktopLink to={n.href}>{n.label}</DesktopLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <Link to="/" className="justify-self-start py-1 xl:justify-self-center" aria-label={`${site.name}, home`}>
-            <Logo />
-          </Link>
-
-          <div className="flex items-center justify-end gap-2">
-            <nav aria-label="More" className="hidden xl:block">
-              <ul className="flex items-center gap-1">
-                {right.map((n) => (
-                  <li key={n.href}>
-                    <DesktopLink to={n.href}>{n.label}</DesktopLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <a href={site.phoneHref} className="hidden h-11 w-11 place-items-center rounded-full bg-meadow text-bay hover:bg-bay hover:text-butter md:grid xl:hidden" aria-label={`Call ${site.phoneDisplay}`}>
-              <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
-            </a>
-            <Link to="/quote" className="btn-primary hidden !min-h-[46px] !px-5 sm:inline-flex xl:ml-2">
-              Get a quote <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              className="btn-bay !min-h-[46px] !px-4 xl:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(true)}
-            >
-              <Menu aria-hidden="true" /> <span className="sr-only xs:not-sr-only">Menu</span>
+      <header className="on-dark sticky top-0 z-50 lg:fixed lg:inset-y-0 lg:left-0 lg:w-rail lg:overflow-y-auto">
+        <div className="flex items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:hidden">
+          <Link to="/" aria-label={`${site.name}, home`}><Logo /></Link>
+          <div className="flex items-center gap-2">
+            <Link to="/quote" className="btn-grass !hidden !min-h-[46px] !px-5 xs:!inline-flex">Quote</Link>
+            <button type="button" aria-expanded={open} aria-controls="site-menu" aria-label="Open menu" onClick={() => setOpen(true)} className="grid h-[46px] w-16 place-items-center rounded-full bg-chalk text-oxblood hover:bg-grass">
+              <Menu aria-hidden="true" />
             </button>
           </div>
         </div>
-        <div aria-hidden="true" className="frame text-bay">
-          <div className={`perf transition-opacity ${scrolled ? 'opacity-0' : ''}`} />
+        <div className="hidden min-h-full flex-col justify-between gap-6 px-6 py-7 lg:flex">
+          <Link to="/" aria-label={`${site.name}, home`} className="self-start rounded-xl"><Logo /></Link>
+          <RouteNav label="Main" />
+          <div>
+            <Link to="/quote" className="btn-grass w-full !px-4">Get a quote <ArrowRight aria-hidden="true" /></Link>
+            <a href={site.phoneHref} className="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-full font-bold hover:text-grass">
+              <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
+            </a>
+          </div>
         </div>
       </header>
 
       {open && (
-        <div
-          id="mobile-menu"
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          className="on-dark rings-light fixed inset-0 z-[70] flex animate-fade flex-col overflow-y-auto"
-        >
-          <div className="frame flex items-center justify-between py-4">
-            <Link to="/" aria-label={`${site.name}, home`}>
-              <Logo tone="light" />
-            </Link>
-            <button type="button" data-autofocus onClick={() => setOpen(false)} className="btn-cream !min-h-[46px] !px-4" aria-label="Close menu">
-              <X aria-hidden="true" /> Close
+        <div id="site-menu" ref={panelRef} role="dialog" aria-modal="true" aria-label="Site menu" className="on-dark fixed inset-0 z-[70] animate-fade overflow-y-auto lg:hidden">
+          <div className="flex items-center justify-between px-5 py-3 sm:px-8">
+            <Link to="/" aria-label={`${site.name}, home`}><Logo /></Link>
+            <button type="button" data-autofocus onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-[46px] w-16 place-items-center rounded-full bg-chalk text-oxblood hover:bg-grass">
+              <X aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Mobile" className="frame mt-4 flex-1">
-            <ul className="grid gap-2 xs:grid-cols-2">
-              {[{ label: 'Home', href: '/' }, ...site.nav].map((n, i) => (
-                <li key={n.href} className="animate-rise" style={{ animationDelay: `${i * 35}ms` }}>
-                  <NavLink
-                    to={n.href}
-                    end={n.href === '/'}
-                    className={({ isActive }) =>
-                      `ticket flex min-h-[64px] items-center justify-between rounded-[12px] px-5 font-display text-[1.6rem] leading-none ${
-                        isActive ? 'bg-dandelion text-bay' : 'bg-bay-2 text-butter hover:bg-line-dark'
-                      }`
-                    }
-                  >
-                    {n.label}
-                    <span className="num text-[0.85rem] opacity-70">{String(i + 1).padStart(2, '0')}</span>
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="frame grid gap-3 py-8 sm:grid-cols-2">
-            <Link to="/quote" className="btn-primary w-full">
-              Plan my lawn <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-            <a href={site.phoneHref} className="btn-cream w-full">
-              <Phone aria-hidden="true" /> {site.phoneDisplay}
-            </a>
-            <a href={site.emailHref} className="flex min-h-[48px] items-center gap-2 break-all text-mist hover:text-butter sm:col-span-2">
-              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> {site.email}
-            </a>
+          <div className="px-6 pb-10 pt-5 sm:px-9">
+            <RouteNav large label="Mobile" />
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <Link to="/quote" className="btn-grass">Get a quote <ArrowRight aria-hidden="true" /></Link>
+              <a href={site.phoneHref} className="btn-line"><Phone aria-hidden="true" /> {site.phoneDisplay}</a>
+            </div>
           </div>
         </div>
       )}

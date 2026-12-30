@@ -8,7 +8,7 @@ const DAY = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 
 /** Per-page title, description, canonical, Open Graph and optional JSON-LD. */
 export default function Seo({ title, description, image, type = 'website', jsonLd, noindex = false }) {
   const { pathname } = useLocation();
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Lawn Care in Sandusky, Ohio`;
+  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.titleSuffix}`;
   const url = absoluteUrl(pathname);
   const ogImage = image || `${SITE_URL}/og-image.png`;
   return (

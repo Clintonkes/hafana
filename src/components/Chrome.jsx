@@ -21,27 +21,34 @@ export function ScrollManager() {
   return null;
 }
 
-/** Thumb-reach call button on phones. */
+/** True once the page has scrolled past `y` pixels. */
+function useScrolledPast(y) {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > y);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [y]);
+  return past;
+}
+
+/** Thumb-reach call button on phones, once the hero's own buttons are gone. */
 export function MobileCallButton() {
+  const show = useScrolledPast(420);
   return (
     <a
       href={site.phoneHref}
-      className="btn-primary fixed bottom-4 left-4 z-40 !min-h-[54px] shadow-[0_16px_30px_-14px_rgba(20,49,58,0.9)] md:hidden"
-      aria-label={`Call NancyKJ at ${site.phoneDisplay}`}
+      className={`btn-grass fixed bottom-4 left-4 z-40 border-[3px] border-oxblood md:hidden ${show ? '' : 'invisible'}`}
+      aria-label={`Call ${site.shortName} at ${site.phoneDisplay}`}
     >
-      <Phone aria-hidden="true" /> Call now
+      <Phone aria-hidden="true" /> Call
     </a>
   );
 }
 
 export function BackToTop() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 900);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const show = useScrolledPast(900);
   return (
     <button
       type="button"
@@ -50,37 +57,25 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }}
       aria-label="Back to top"
-      tabIndex={show ? 0 : -1}
-      aria-hidden={!show}
-      className={`fixed bottom-4 right-4 z-40 grid h-[54px] w-[54px] place-items-center rounded-full bg-bay text-dandelion shadow-lg transition duration-300 hover:bg-clover md:bottom-8 md:right-8 ${
-        show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
-      }`}
+      className={`fixed bottom-4 right-4 z-40 grid h-[72px] w-[48px] place-items-center rounded-full border-[3px] border-oxblood bg-chalk text-oxblood transition-colors hover:bg-grass md:bottom-7 md:right-7 ${show ? '' : 'invisible'}`}
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
   );
 }
 
-/** Cookie notice. The site sets no tracking cookies; this records the visitor's choice on this device only. */
+/** Cookie notice. No tracking cookies are set; the choice stays on this device. */
 export function CookieBanner() {
-  const [choice, setChoice] = useStoredState('nkj-cookies-v1', null);
+  const [choice, setChoice] = useStoredState('hafana-cookies-v1', null);
   if (choice) return null;
   return (
-    <section
-      aria-label="Cookie notice"
-      className="fixed bottom-24 left-3 right-3 z-50 max-w-[25rem] animate-rise rounded-[18px] border-2 border-bay bg-cream p-5 text-bay shadow-[0_24px_60px_-24px_rgba(20,49,58,0.7)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
-    >
-      <p className="eyebrow text-clay">Cookies</p>
-      <p className="mt-2 text-[0.96rem]">
-        This site only remembers small settings on your device, like closing this note or the banner up top. No ad trackers, no analytics.
+    <section aria-label="Cookie notice" className="fixed bottom-3 left-3 right-3 z-[60] animate-rise rounded-[2rem] border-[3px] border-oxblood bg-chalk p-5 sm:right-auto sm:max-w-md lg:bottom-6 lg:left-[16.5rem]">
+      <p className="text-[1rem]">
+        We save a few settings on your device, such as closing this note. There are no ads and no tracking.
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setChoice('accepted')} className="btn-bay !min-h-[44px] !px-5 !py-2 !text-[0.95rem]">
-          Sounds good
-        </button>
-        <button type="button" onClick={() => setChoice('essential')} className="min-h-[44px] rounded-full px-3 text-[0.95rem] font-bold underline decoration-2 underline-offset-4 hover:bg-meadow">
-          Essential only
-        </button>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setChoice('accepted')} className="btn-ox !min-h-[46px] !px-6">Accept</button>
+        <button type="button" onClick={() => setChoice('essential')} className="btn-line !min-h-[46px] !px-5">Essential only</button>
       </div>
     </section>
   );

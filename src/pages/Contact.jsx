@@ -1,259 +1,111 @@
 import { useRef, useState } from 'react';
+import { Loader2, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight, CheckCircle2, Clock, Loader2, Mail, MessageSquareText, Phone, Send } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { MapCard } from '@/components/Illustrations';
-import { Crumbs, Eyebrow, Spray } from '@/components/ui';
+import { Field } from '@/components/ui';
 import { site } from '@/config/site';
 import { fieldAria } from '@/lib/fieldAria';
-import { useOpenNow } from '@/lib/hooks';
 import { submitForm } from '@/lib/submitForm';
 import { isEmail, isPhone, required } from '@/lib/validate';
 
-const TOPICS = ['A question about a service', 'I’m already a customer', 'Change or pause my visits', 'Something else'];
-const empty = { name: '', email: '', phone: '', topic: '', message: '' };
-
-function validate(d) {
-  const e = {};
-  if (!required(d.name)) e.name = 'Enter your name.';
-  if (!isEmail(d.email)) e.email = 'Enter a valid email address.';
-  if (d.phone.trim() && !isPhone(d.phone)) e.phone = 'Enter a 10-digit phone number, or leave it blank.';
-  if (!required(d.topic)) e.topic = 'Choose what your message is about.';
-  if (d.message.trim().length < site.formSettings.minMessageLength) e.message = `Write at least ${site.formSettings.minMessageLength} characters.`;
-  return e;
-}
-
-function Err({ id, msg }) {
-  if (!msg) return null;
+/** Schematic of the blocks around the office. Not to scale. */
+function AreaMap() {
+  const streets = [['W Argyle St', 70], ['W Ainslie St', 170], ['W Lawrence Ave', 270], ['W Wilson Ave', 430]];
   return (
-    <p id={`${id}-error`} className="error-text">
-      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {msg}
-    </p>
+    <svg viewBox="0 0 900 500" role="img" aria-label="Simple street map: the office is on North Sheridan Road between Lawrence and Ainslie, east of the Red Line and west of the lake" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+      <rect width="900" height="500" fill="#EFC8C3" />
+      <path d="M655 0C625 120 690 230 660 330S710 440 690 500H900V0Z" fill="#521A2D" />
+      <path d="M575 0H655C625 120 690 230 660 330S710 440 690 500H600C610 380 580 220 575 0Z" fill="#A6D92F" />
+      <g stroke="#FFF8F5" strokeLinecap="round">
+        {streets.map(([n, y]) => <path key={n} d={`M0 ${y}H588`} strokeWidth="13" />)}
+        <path d="M60 0L130 500M250 0V500" strokeWidth="13" /><path d="M500 0V500" strokeWidth="24" />
+      </g>
+      <path d="M390 0V500" stroke="#3A0D1D" strokeWidth="9" />
+      {[70, 270, 430].map((y) => <circle key={y} cx="390" cy={y} r="11" fill="#FFF8F5" stroke="#3A0D1D" strokeWidth="6" />)}
+      <g fill="#3A0D1D" fontFamily="Albert Sans, sans-serif" fontSize="15.5" fontWeight="600">
+        {streets.map(([n, y]) => <text key={n} x="264" y={y - 14}>{n}</text>)}
+        <text transform="translate(228 300) rotate(90)">N Broadway</text>
+        <text transform="translate(405 300) rotate(90)">Red Line</text>
+        <text transform="translate(522 300) rotate(90)">N Sheridan Rd</text>
+        <text transform="translate(612 180) rotate(84)">Lincoln Park</text>
+        <text x="715" y="230" fill="#E8BFC1">Lake Michigan</text>
+      </g>
+      <g><circle cx="500" cy="228" r="25" fill="#3A0D1D" /><circle cx="500" cy="228" r="11" fill="#A6D92F" /></g>
+    </svg>
   );
 }
 
+const tile = 'flex items-center gap-4 rounded-full px-6 py-4 transition-colors';
+
 export default function Contact() {
-  const [d, setD] = useState(empty);
+  const empty = { from: '', reach: '', note: '' };
+  const [v, setV] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
-  const doneRef = useRef(null);
-  const { open, today } = useOpenNow(site.hours, site.timeZone);
+  const formRef = useRef(null);
+  const set = (k) => (e) => { setV({ ...v, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
 
-  const set = (k) => (e) => {
-    setD((p) => ({ ...p, [k]: e.target.value }));
-    if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
-  };
-
-  const onSubmit = async (ev) => {
-    ev.preventDefault();
-    const e = validate(d);
-    setErrors(e);
-    const first = Object.keys(e)[0];
-    if (first) {
-      document.getElementById(first)?.focus();
-      return;
-    }
+  const submit = async (e) => {
+    e.preventDefault();
+    const er = {};
+    if (!required(v.from)) er.from = 'Enter your name.';
+    if (!isEmail(v.reach) && !isPhone(v.reach)) er.reach = 'Enter a 10-digit phone number or an email address.';
+    if (v.note.trim().length < site.formSettings.minMessageLength) er.note = 'Write a sentence or two so we know how to help.';
+    setErrors(er);
+    const first = Object.keys(er)[0];
+    if (first) { formRef.current.elements[first].focus(); return; }
     setStatus('sending');
     try {
-      await submitForm('contact', d);
-      setStatus('done');
-      requestAnimationFrame(() => doneRef.current?.focus());
+      await submitForm('contact', v);
+      setStatus('sent');
     } catch {
-      setStatus('error');
+      setStatus('failed');
     }
   };
 
   return (
     <>
-      <Seo
-        title="Contact"
-        description={`Call, text or email NancyKJ LLC in Sandusky, Ohio. ${site.phoneDisplay} · ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}.`}
-      />
-
-      <section aria-labelledby="contact-title" className="pb-16 pt-10 md:pt-14">
-        <div className="frame">
-          <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-            {/* Left: reach us directly */}
-            <div className="on-dark relative flex flex-col overflow-hidden rounded-[30px] p-7 sm:p-10">
-              <Spray className="pointer-events-none absolute -bottom-8 -right-8 h-60 w-60 -scale-x-100 opacity-25" arcs={6} />
-              <Eyebrow className="text-mist">Contact</Eyebrow>
-              <h1 id="contact-title" className="mt-4 text-headline">
-                Say hello.
-              </h1>
-              <p className="mt-4 max-w-md text-[1.08rem] text-mist">
-                Questions, schedule changes or a quick word about your lawn. For a new quote, the{' '}
-                <Link to="/quote" className="font-bold text-dandelion underline decoration-2 underline-offset-4 hover:text-butter">
-                  lawn planner
-                </Link>{' '}
-                is quicker.
-              </p>
-
-              <div className="relative mt-8 grid gap-3 sm:grid-cols-2">
-                <a href={site.phoneHref} className="ticket group rounded-[18px] bg-dandelion p-5 text-bay" style={{ '--notch': '10px' }}>
-                  <Phone className="h-6 w-6" aria-hidden="true" />
-                  <span className="mt-4 block text-[0.8rem] font-bold uppercase tracking-tag">Tap to call</span>
-                  <span className="mt-1 block font-display text-[1.45rem] leading-tight">{site.phoneDisplay}</span>
-                </a>
-                <a href={site.smsHref} className="ticket group rounded-[18px] bg-bay-2 p-5 hover:bg-line-dark" style={{ '--notch': '10px' }}>
-                  <MessageSquareText className="h-6 w-6 text-dandelion" aria-hidden="true" />
-                  <span className="mt-4 block text-[0.8rem] font-bold uppercase tracking-tag text-mist">Tap to text</span>
-                  <span className="mt-1 block font-display text-[1.45rem] leading-tight">Send a text</span>
-                </a>
-                <a href={site.emailHref} className="ticket group rounded-[18px] bg-bay-2 p-5 hover:bg-line-dark sm:col-span-2" style={{ '--notch': '10px' }}>
-                  <span className="flex items-center gap-3">
-                    <Mail className="h-6 w-6 shrink-0 text-dandelion" aria-hidden="true" />
-                    <span className="text-[0.8rem] font-bold uppercase tracking-tag text-mist">Tap to email</span>
-                  </span>
-                  <span className="mt-2 block break-all font-semibold group-hover:text-dandelion">{site.email}</span>
-                </a>
-              </div>
-
-              <div className="relative mt-8 rounded-[18px] border-2 border-line-dark p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="flex items-center gap-2 font-sans text-[1.05rem] font-bold">
-                    <Clock className="h-5 w-5 text-dandelion" aria-hidden="true" /> Office hours
-                  </h2>
-                  <span className={`rounded-full px-3 py-1 text-[0.82rem] font-bold ${open ? 'bg-dandelion text-bay' : 'bg-bay-2 text-mist'}`}>
-                    {open ? 'Open now' : 'Closed now'}
-                  </span>
-                </div>
-                <dl className="mt-4 space-y-2">
-                  {site.hours.map((h) => {
-                    const isToday = today && today.label === h.label;
-                    return (
-                      <div key={h.label} className={`flex justify-between gap-4 border-b border-dashed border-line-dark pb-2 last:border-0 ${isToday ? 'font-bold text-butter' : 'text-mist'}`}>
-                        <dt>
-                          {h.label}
-                          {isToday && <span className="sr-only"> (today)</span>}
-                        </dt>
-                        <dd>{h.value}</dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-                <p className="mt-3 text-[0.9rem] text-mist">Texts and emails sent after hours are answered the next business day.</p>
-              </div>
-            </div>
-
-            {/* Right: short message form */}
-            <div className="rounded-[30px] border-2 border-bay bg-cream p-7 sm:p-10">
-              {status === 'done' ? (
-                <div role="status" className="flex h-full flex-col justify-center py-10 text-center">
-                  <CheckCircle2 className="mx-auto h-14 w-14 text-clover" aria-hidden="true" />
-                  <h2 ref={doneRef} tabIndex={-1} className="mt-5 text-title outline-none">
-                    Message received.
-                  </h2>
-                  <p className="mx-auto mt-3 max-w-sm text-muted">
-                    Thanks, {d.name.split(' ')[0]}. {site.formSettings.replyPromise} We’ll reply to {d.email}.
-                  </p>
-                  <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setD(empty);
-                        setStatus('idle');
-                      }}
-                      className="btn-ghost text-bay hover:bg-bay hover:text-butter"
-                    >
-                      Send another
-                    </button>
-                    <Link to="/" className="btn-bay">
-                      Back to home <ArrowRight className="arrow" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <form noValidate onSubmit={onSubmit} aria-labelledby="form-title">
-                  <h2 id="form-title" className="font-display text-[1.8rem] leading-tight">
-                    Send a message
-                  </h2>
-                  <p className="mt-2 text-muted">{site.formSettings.replyPromise}</p>
-
-                  <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                    <div className="sm:col-span-2">
-                      <label htmlFor="name" className="label">
-                        Name
-                      </label>
-                      <input className="input" autoComplete="name" value={d.name} onChange={set('name')} {...fieldAria('name', errors.name)} />
-                      <Err id="name" msg={errors.name} />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="label">
-                        Email
-                      </label>
-                      <input className="input" type="email" autoComplete="email" value={d.email} onChange={set('email')} {...fieldAria('email', errors.email)} />
-                      <Err id="email" msg={errors.email} />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="label">
-                        Phone <span className="font-normal text-muted">(optional)</span>
-                      </label>
-                      <input className="input" type="tel" inputMode="tel" autoComplete="tel" value={d.phone} onChange={set('phone')} {...fieldAria('phone', errors.phone)} />
-                      <Err id="phone" msg={errors.phone} />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="topic" className="label">
-                        What’s it about?
-                      </label>
-                      <select className="input appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%2314313A%22%20stroke-width=%222.5%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[length:20px] bg-[right_1rem_center] bg-no-repeat pr-12" value={d.topic} onChange={set('topic')} {...fieldAria('topic', errors.topic)}>
-                        <option value="">Choose one…</option>
-                        {TOPICS.map((t) => (
-                          <option key={t}>{t}</option>
-                        ))}
-                      </select>
-                      <Err id="topic" msg={errors.topic} />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="message" className="label">
-                        Message
-                      </label>
-                      <textarea className="input" rows={5} value={d.message} onChange={set('message')} {...fieldAria('message', errors.message)} />
-                      <Err id="message" msg={errors.message} />
-                    </div>
-                  </div>
-
-                  {status === 'error' && (
-                    <p role="alert" className="error-text mt-5">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> That didn’t send. Please try again or call {site.phoneDisplay}.
-                    </p>
-                  )}
-
-                  <button type="submit" className="btn-bay mt-8 w-full sm:w-auto" disabled={status === 'sending'} aria-busy={status === 'sending'}>
-                    {status === 'sending' ? (
-                      <>
-                        <Loader2 className="animate-spin" aria-hidden="true" /> Sending…
-                      </>
-                    ) : (
-                      <>
-                        Send message <Send aria-hidden="true" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
+      <Seo title="Contact" description={`Call, text or email Hafana LLC at ${site.phoneDisplay}. The office is at 4838 N Sheridan Rd, Chicago, IL 60640.`} />
+      <header className="wrap pt-10 lg:pt-14">
+        <h1 className="text-title">Call us. It is usually quickest.</h1>
+        <div className="mt-3 [container-type:inline-size]"><a href={site.phoneHref} className="inline-block whitespace-nowrap font-display text-[16.2cqw] font-black leading-[0.9] hover:text-moss">{site.phoneDisplay}</a></div>
+      </header>
+      <section aria-label="Ways to reach us" className="wrap mt-10 grid gap-3 xl:grid-cols-3">
+        <a href={site.smsHref} className={`${tile} bg-grass hover:bg-grass-deep`}><MessageSquare aria-hidden="true" /><span className="font-bold">Send a text</span></a>
+        <a href={site.emailHref} className={`${tile} bg-chalk hover:bg-grass`}><Mail aria-hidden="true" className="shrink-0" /><span className="break-all font-bold">{site.email}</span></a>
+        <a href={site.mapsUrl} target="_blank" rel="noreferrer" className={`${tile} bg-chalk hover:bg-grass`}><MapPin aria-hidden="true" className="shrink-0" /><span className="font-bold leading-snug">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}<span className="sr-only"> (opens a map in a new tab)</span></span></a>
       </section>
-
-      <section aria-labelledby="map-title" className="pb-20 md:pb-28">
-        <div className="frame grid gap-6 lg:grid-cols-[0.6fr_1.4fr] lg:items-center">
-          <div>
-            <Eyebrow className="text-clay">Where we’re based</Eyebrow>
-            <h2 id="map-title" className="mt-4 text-title">
-              Peterson Lane, Sandusky.
-            </h2>
-            <address className="mt-4 not-italic text-[1.1rem] text-muted">
-              {site.legalName}
-              <br />
-              {site.address.street}
-              <br />
-              {site.address.city}, {site.address.region} {site.address.postal}
-            </address>
-            <p className="mt-4 text-muted">We come to you. This is our base, not a walk-in office, so call or text before stopping by.</p>
-          </div>
-          <MapCard className="aspect-[16/10] w-full" />
+      <div className="mt-14 grid xl:grid-cols-[1.2fr_1fr]">
+        <figure className="relative h-[340px] sm:h-[440px] xl:h-auto xl:min-h-[640px]">
+          <div className="absolute inset-0"><AreaMap /></div>
+          <figcaption className="absolute right-5 top-5 rounded-full bg-chalk px-5 py-2.5 text-[0.95rem] font-semibold">Sketch map, not to scale</figcaption>
+        </figure>
+        <section aria-labelledby="note-title" className="on-chalk px-5 py-14 sm:px-8 xl:px-12">
+          {status === 'sent' ? (
+            <div role="status" className="flex h-full flex-col justify-center">
+              <h2 id="note-title" className="text-headline">Thanks, {v.from.trim().split(' ')[0]}</h2>
+              <p className="mt-5 max-w-md text-[1.12rem]">Your note is done. We will answer at <strong className="break-all">{v.reach.trim()}</strong>. If it is urgent, please call.</p>
+              <button type="button" className="btn-line mt-7 self-start" onClick={() => { setV(empty); setStatus('idle'); }}>Write another</button>
+            </div>
+          ) : (
+            <form ref={formRef} noValidate onSubmit={submit}>
+              <h2 id="note-title" className="text-title">Leave a note</h2>
+              <p className="mt-3 text-muted">For quick questions. Want a price? The <Link to="/quote" className="link">quote form</Link> asks the right things.</p>
+              <div className="mt-7 grid gap-6">
+                <Field id="from" label="Your name" error={errors.from}><input className="input" autoComplete="name" value={v.from} onChange={set('from')} {...fieldAria('from', errors.from)} /></Field>
+                <Field id="reach" label="Phone or email" error={errors.reach}><input className="input" value={v.reach} onChange={set('reach')} {...fieldAria('reach', errors.reach)} /></Field>
+                <Field id="note" label="Your note" error={errors.note}><textarea rows={4} className="input" value={v.note} onChange={set('note')} {...fieldAria('note', errors.note)} /></Field>
+                {status === 'failed' && <p role="alert" className="error">That did not go through. Please try again or call us.</p>}
+                <button type="submit" disabled={status === 'sending'} className="btn-ox justify-self-start">{status === 'sending' ? <><Loader2 className="animate-spin" aria-hidden="true" /> Sending</> : 'Send note'}</button>
+              </div>
+            </form>
+          )}
+        </section>
+      </div>
+      <section aria-labelledby="hours-title" className="on-dark py-14">
+        <div className="wrap grid items-center gap-8 xl:grid-cols-[auto_1fr] xl:gap-16">
+          <h2 id="hours-title" className="flex items-center gap-4 text-title"><Phone aria-hidden="true" className="h-8 w-8 text-grass" /> Phone hours</h2>
+          <dl className="grid gap-6 sm:grid-cols-3">{site.hours.map((h) => <div key={h.label} className="border-t-[6px] border-grass pt-4"><dt className="text-rose">{h.label}</dt><dd className="mt-1 font-display text-[1.9rem] font-bold leading-none">{h.value}</dd></div>)}</dl>
         </div>
       </section>
     </>

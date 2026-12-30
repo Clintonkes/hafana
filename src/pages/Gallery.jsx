@@ -1,91 +1,41 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Expand } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import Lightbox from '@/components/Lightbox';
-import { CtaBand, PageHead } from '@/components/ui';
-import { gallery, galleryCategories } from '@/data/content';
+import { QuoteLink } from '@/components/ui';
+import { gallery, galleryFilters } from '@/data/content';
 
 export default function Gallery() {
-  const [cat, setCat] = useState('All');
+  const [filter, setFilter] = useState('All');
   const [index, setIndex] = useState(null);
-  const items = useMemo(() => (cat === 'All' ? gallery : gallery.filter((g) => g.category === cat)), [cat]);
+  const items = filter === 'All' ? gallery : gallery.filter((g) => g.category === filter);
   const close = useCallback(() => setIndex(null), []);
-  const count = (c) => (c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length);
-
   return (
     <>
-      <Seo
-        title="Gallery"
-        description="The lawn care standard NancyKJ works to in Sandusky, Ohio: mowing heights and stripes, shaped shrubs, mulch depth, leaf cleanups and lawn repair."
-      />
-      <PageHead
-        tone="dark"
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]}
-        eyebrow="Gallery"
-        title="The finish we aim for."
-        intro="Mowing, beds, cleanups and repair. Each photo carries a note on the standard it shows. Filter by job, then open any photo to see it full size."
-      />
-
-      <section aria-label="Photo gallery" className="py-12 md:py-16">
-        <div className="frame">
-          <div role="group" aria-label="Filter photos by job" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-            {galleryCategories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={cat === c}
-                onClick={() => setCat(c)}
-                className={`inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full border-2 px-5 font-bold transition-colors ${
-                  cat === c ? 'border-bay bg-bay text-butter' : 'border-line bg-cream hover:border-bay'
-                }`}
-              >
-                {c}
-                <span className={`num rounded-full px-2 text-[0.8rem] ${cat === c ? 'bg-dandelion text-bay' : 'bg-meadow'}`}>{count(c)}</span>
-              </button>
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">
-            Showing {items.length} photos{cat === 'All' ? '' : ` in ${cat}`}.
-          </p>
-
-          <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {items.map((g, i) => (
-              <li key={g.src} className="mb-5 break-inside-avoid animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
-                <button
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  className="ticket-v group block w-full overflow-hidden rounded-[22px] bg-cream text-left"
-                  style={{ '--notch': '11px' }}
-                  aria-label={`Open photo: ${g.title}`}
-                >
-                  <span className="relative block overflow-hidden">
-                    <Img
-                      src={g.src}
-                      alt={g.alt}
-                      sizes="(min-width:1024px) 30vw, (min-width:640px) 48vw, 100vw"
-                      className={`w-full transition-transform duration-500 group-hover:scale-[1.04] ${
-                        g.shape === 'tall' ? 'aspect-[3/4]' : g.shape === 'wide' ? 'aspect-[4/3]' : 'aspect-square'
-                      }`}
-                    />
-                    <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-butter/90 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <Expand className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </span>
-                  <span className="block p-5">
-                    <span className="stamp bg-meadow text-clover">{g.category}</span>
-                    <span className="mt-3 block font-display text-[1.25rem] leading-tight">{g.title}</span>
-                    <span className="mt-1.5 block text-[0.96rem] text-muted">{g.caption}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+      <Seo title="Gallery" description="Lawns, beds, hedges, curbside strips and seasons: a picture book of yard ideas with a note on what makes each one work." />
+      <header className="wrap pt-12 lg:pt-16">
+        <h1 className="text-poster">Picture it</h1>
+        <p className="mt-5 max-w-2xl text-[1.2rem]">Ideas for city yards, with a note on what makes each one work. Open any photo to see it full size.</p>
+        <div role="group" aria-label="Filter photos" className="mt-8 flex flex-wrap gap-2">
+          {galleryFilters.map((f) => (
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={`min-h-[46px] rounded-full px-5 font-display text-[1.2rem] font-bold uppercase leading-none ${filter === f ? 'bg-oxblood text-chalk' : 'bg-chalk hover:bg-grass'}`}>{f}</button>
+          ))}
         </div>
-      </section>
-
+        <p role="status" className="sr-only">{items.length} photos shown</p>
+      </header>
+      <ul className="wrap grid auto-rows-[190px] grid-flow-dense gap-4 py-12 sm:auto-rows-[230px] sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+        {items.map((g, i) => (
+          <li key={g.title} className={g.tall ? 'row-span-2' : ''}>
+            <button type="button" onClick={() => setIndex(i)} aria-label={`Open photo: ${g.title}. ${g.alt}`} className={`group relative block h-full w-full animate-fade overflow-hidden ${g.tall ? 'rounded-[8rem]' : 'rounded-[4rem]'}`}>
+              <Img src={g.src} alt="" sizes="(min-width:1280px) 28vw, (min-width:640px) 45vw, 100vw" className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
+              <span className="absolute bottom-6 left-1/2 flex max-w-[85%] -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-chalk px-5 py-2.5 font-display text-[1.15rem] font-bold uppercase leading-none group-hover:bg-grass">{g.title} <Expand className="h-4 w-4" aria-hidden="true" /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <section className="wrap flex flex-wrap items-center justify-between gap-6 pb-20"><h2 className="max-w-2xl text-title">Seen something that would suit your yard?</h2><QuoteLink>Tell us about it</QuoteLink></section>
       <Lightbox items={items} index={index} onClose={close} onIndex={setIndex} />
-      <CtaBand variant="bay" title="Want your yard held to the same standard?" />
     </>
   );
 }

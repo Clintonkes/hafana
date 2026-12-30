@@ -1,171 +1,89 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
+import LotPlan from '@/components/LotPlan';
 import { AccordionItem } from '@/components/Accordion';
-import { ServiceGlyph, SeasonWheel } from '@/components/Illustrations';
-import { ArrowLink, CtaBand, Eyebrow, QuoteButtons, Reveal, SectionHead, Spray } from '@/components/ui';
+import { CallButton, QuoteLink, Reveal } from '@/components/ui';
+import { homeFaqs, process, zones } from '@/data/content';
+import { photos } from '@/data/photos';
+import { serviceBySlug, services } from '@/data/services';
 import { site } from '@/config/site';
-import { services } from '@/data/services';
-import { faqGroups, gallery, photos, process } from '@/data/content';
-
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-/** Which services are in season right now, read from each service's window. */
-function useThisMonth() {
-  return useMemo(() => {
-    const d = new Date();
-    const m = d.getMonth() + 1 + (d.getDate() - 1) / 31;
-    const due = services.filter((s) => s.window.some(([a, b]) => m >= a && m < b));
-    return { month: MONTH_NAMES[d.getMonth()], due };
-  }, []);
-}
-
-function ThisMonth() {
-  const { month, due } = useThisMonth();
-  return (
-    <div className="ticket relative mt-10 max-w-md rounded-[18px] bg-cream p-5 pl-6 shadow-[0_18px_40px_-28px_rgba(20,49,58,0.7)]" style={{ '--notch': '11px' }}>
-      <p className="eyebrow text-clay">On the lawn in {month}</p>
-      {due.length ? (
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {due.map((s) => (
-            <li key={s.slug}>
-              <Link to={`/services/${s.slug}`} className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-meadow px-3.5 text-[0.95rem] font-bold hover:bg-bay hover:text-butter">
-                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: s.color }} />
-                {s.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-2 text-[0.98rem] text-muted">
-          The grass is resting. It’s the month to plan the year ahead: spring cleanup spots fill up in March.
-        </p>
-      )}
-    </div>
-  );
-}
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="dots relative overflow-hidden">
-      <div className="frame grid items-center gap-12 pb-20 pt-10 md:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-8 lg:pb-28">
-        <div className="relative z-10">
-          <Eyebrow className="text-clay">
-            Lawn care · {site.address.city}, Ohio
-          </Eyebrow>
-          <h1 id="hero-title" className="mt-5 text-poster">
-            Lawn care that keeps time with the{' '}
-            <span className="relative whitespace-nowrap">
-              <span className="relative z-10">seasons.</span>
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.08em] z-0 h-[0.32em] rounded-full bg-dandelion" />
-            </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-[1.15rem] text-muted">
-            NancyKJ mows, cleans up, aerates, shapes and mulches lawns across Sandusky. Every job goes in its proper window, from the first spring rake
-            to the last leaf pass before snow.
+    <section aria-labelledby="hero-title" className="overflow-hidden pt-8 sm:pt-10">
+      <div className="wrap hero-type">
+        <h1 id="hero-title" aria-label="City lawns, cut to the edge">
+          <span aria-hidden="true" className="hero-line">
+            <span>City</span>
+            <span className="hero-window"><Img {...photos.brickHouse} alt="" priority sizes="(min-width:1024px) 30vw, 50vw" className="h-full w-full" /></span>
+            <span>lawns</span>
+          </span>
+          <span aria-hidden="true" className="hero-line">
+            <span>cut to</span>
+            <span>the edge</span>
+            <span className="hero-window hidden sm:inline-block"><Img {...photos.dew} alt="" priority sizes="15vw" className="h-full w-full" /></span>
+          </span>
+        </h1>
+      </div>
+      <div className="mt-8 grid items-stretch gap-7 sm:mt-10 lg:grid-cols-[minmax(19rem,0.62fr)_1fr] lg:gap-0">
+        <div className="px-5 sm:px-8 lg:pb-12 lg:pr-10 xl:pl-12">
+          <p className="max-w-md text-[1.2rem] leading-snug">
+            {site.name} looks after Chicago yards from the parkway to the alley: mowing, edging, cleanups, seed, hedges and beds.
           </p>
-          <QuoteButtons className="mt-9" label="Plan my lawn year" />
-          <ThisMonth />
+          <div className="mt-6 flex flex-wrap gap-3"><QuoteLink>Plan my yard</QuoteLink><CallButton /></div>
         </div>
-
-        {/* Stacked cards: three ticket-cut photos fanned like seed packets. */}
-        <div className="relative mx-auto h-[22rem] w-full max-w-[34rem] xs:h-[28rem] sm:h-[36rem]">
-          <Spray className="absolute -left-4 bottom-4 h-40 w-40 sm:h-56 sm:w-56" arcs={5} />
-          <figure className="ticket-v absolute right-0 top-0 w-[58%] rotate-[7deg] overflow-hidden rounded-[22px] bg-cream p-2 shadow-xl animate-rise [animation-delay:240ms]" style={{ '--notch': '12px' }}>
-            <Img {...photos.stripedBackyard} width={photos.stripedBackyard.w} height={photos.stripedBackyard.h} sizes="(min-width:1024px) 20vw, 50vw" priority className="aspect-[3/4] w-full rounded-[16px]" />
-            <figcaption className="px-2 pb-1 pt-2.5 text-[0.82rem] font-bold uppercase tracking-tag text-clover">Summer · stripes</figcaption>
-          </figure>
-          <figure className="ticket-v absolute bottom-6 left-[8%] w-[50%] -rotate-[6deg] overflow-hidden rounded-[22px] bg-cream p-2 shadow-xl animate-rise [animation-delay:360ms]" style={{ '--notch': '12px' }}>
-            <Img {...photos.leafBarrow} width={photos.leafBarrow.w} height={photos.leafBarrow.h} sizes="(min-width:1024px) 18vw, 45vw" priority className="aspect-[3/4] w-full rounded-[16px]" />
-            <figcaption className="px-2 pb-1 pt-2.5 text-[0.82rem] font-bold uppercase tracking-tag text-clay">Fall · leaves off</figcaption>
-          </figure>
-          <figure className="ticket-v absolute left-[30%] top-[12%] w-[46%] overflow-hidden rounded-[22px] bg-bay p-2 shadow-2xl animate-rise [animation-delay:120ms]" style={{ '--notch': '12px' }}>
-            <Img {...photos.pushMowerGold} width={photos.pushMowerGold.w} height={photos.pushMowerGold.h} sizes="(min-width:1024px) 18vw, 45vw" priority className="aspect-[3/4] w-full rounded-[16px]" />
-            <figcaption className="px-2 pb-1 pt-2.5 text-[0.82rem] font-bold uppercase tracking-tag text-dandelion">Spring · first cut</figcaption>
-          </figure>
-        </div>
+        <Img {...photos.mowGolden} priority sizes="(min-width:1024px) 60vw, 100vw" className="ml-5 h-[260px] w-[calc(100%-1.25rem)] rounded-l-full object-[50%_60%] sm:ml-8 sm:h-[340px] sm:w-[calc(100%-2rem)] lg:ml-0 lg:w-full" />
       </div>
     </section>
   );
 }
 
-function ServicesBento() {
-  const [lead, ...rest] = services;
-  const tints = ['bg-meadow', 'bg-blush', 'bg-cream', 'bg-meadow', 'bg-blush'];
+function ServiceLine() {
   return (
-    <section aria-labelledby="services-title" className="py-20 md:py-28">
-      <div className="frame">
+    <section aria-labelledby="line-title" className="py-20 lg:py-28">
+      <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="What we do" id="services-title" title="Six jobs, each in its season." intro="Book one, or hand over the whole lawn year." />
-          <ArrowLink to="/services" className="text-clover hover:text-bay">
-            All services
-          </ArrowLink>
+          <h2 id="line-title" className="max-w-3xl text-headline">Six stops on the Hafana line</h2>
+          <Link to="/services" className="link">See when each one runs</Link>
         </div>
-
-        <ul className="mt-12 grid auto-rows-[minmax(15rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Reveal as="li" className="sm:col-span-2 lg:row-span-2">
-            <Link to={`/services/${lead.slug}`} className="ticket on-dark group relative flex h-full min-h-[24rem] flex-col justify-end overflow-hidden rounded-[24px]" style={{ '--notch': '16px' }}>
-              <Img {...lead.photo} width={lead.photo.w} height={lead.photo.h} sizes="(min-width:1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" />
-              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bay via-bay/50 to-transparent" />
-              <span className="relative p-7 sm:p-9">
-                <span className="stamp bg-dandelion text-bay">{lead.when}</span>
-                <span className="mt-4 block font-display text-[2.2rem] leading-tight">{lead.name}</span>
-                <span className="mt-2 block max-w-md text-mist">{lead.lede}</span>
-                <span className="mt-5 inline-flex items-center gap-2 font-bold text-dandelion">
-                  How a mowing visit works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </span>
-            </Link>
-          </Reveal>
-          {rest.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={i * 70} className={i === 4 ? 'sm:col-span-2' : ''}>
-              <Link
-                to={`/services/${s.slug}`}
-                className={`ticket group relative flex h-full flex-col rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1 ${tints[i]} ${i === 4 ? 'sm:flex-row sm:items-center sm:gap-6' : ''}`}
-                style={{ '--notch': '12px' }}
-              >
-                <ServiceGlyph glyph={s.glyph} className="h-24 w-24 shrink-0" />
-                <span className="mt-auto block pt-4 sm:pt-0">
-                  <span className="block text-[0.8rem] font-bold uppercase tracking-tag text-clay">{s.when.split(',')[0]}</span>
-                  <span className="mt-1 block font-display text-[1.45rem] leading-tight">{s.name}</span>
-                  {i === 4 && <span className="mt-2 block max-w-md text-muted">{s.lede}</span>}
-                </span>
-                <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+        <ol className="relative mt-12">
+          <span aria-hidden="true" className="absolute bottom-16 left-[11px] top-16 w-2.5 rounded-full bg-grass" />
+          {services.map((s) => (
+            <Reveal as="li" key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="group relative grid grid-cols-[32px_1fr] items-center gap-x-5 gap-y-1 rounded-full py-5 md:grid-cols-[32px_1.1fr_1fr_190px] md:gap-x-8">
+                <span aria-hidden="true" className="h-8 w-8 rounded-full border-[7px] border-oxblood bg-petal transition-colors group-hover:bg-grass" />
+                <span className="font-display text-[clamp(2.1rem,3.9vw,4rem)] font-extrabold uppercase leading-[0.9] group-hover:text-moss">{s.name}</span>
+                <span className="col-start-2 text-muted md:col-start-auto">{s.line}</span>
+                <Img {...s.photo} alt="" sizes="190px" className="hidden h-[84px] w-full rounded-full transition-transform duration-300 group-hover:-translate-x-3 md:block" />
               </Link>
             </Reveal>
           ))}
-          <Reveal as="li" delay={300} className="sm:col-span-2 lg:col-span-2">
-            <div className="on-dark rings-light flex h-full flex-col justify-between gap-6 rounded-[24px] p-7 sm:flex-row sm:items-end">
-              <div>
-                <p className="font-display text-[1.7rem] leading-tight">Not sure what the lawn needs?</p>
-                <p className="mt-2 max-w-sm text-mist">Answer a few questions in the planner and we’ll sort it out on a free walk-through.</p>
-              </div>
-              <Link to="/quote" className="btn-primary shrink-0">
-                Open the planner <ArrowRight className="arrow" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        </ul>
+        </ol>
       </div>
     </section>
   );
 }
 
-function LawnYear() {
+function Lot() {
+  const [active, setActive] = useState('parkway');
+  const z = zones.find((x) => x.id === active);
+  const s = serviceBySlug[z.service];
   return (
-    <section aria-labelledby="year-title" className="relative overflow-hidden border-y-2 border-dashed border-line bg-cream py-20 md:py-28">
-      <div className="frame">
-        <SectionHead
-          eyebrow="The lawn year"
-          id="year-title"
-          title="A lawn on Lake Erie runs on a calendar."
-          intro="Clay soil, cool-season grass and lake-effect winters set the timing. This is when each job belongs. Point at a service to see its ring."
-        />
-        <Reveal className="mt-14">
-          <SeasonWheel />
-        </Reveal>
+    <section aria-labelledby="lot-title" className="on-chalk py-20 lg:py-28">
+      <div className="wrap">
+        <div className="grid items-end gap-5 xl:grid-cols-2">
+          <h2 id="lot-title" className="text-headline">25 feet wide, 125 feet deep</h2>
+          <p className="max-w-lg text-[1.12rem] text-muted xl:justify-self-end">That is the standard Chicago lot, and every part of it grows differently. Tap a part to see what it needs.</p>
+        </div>
+        <Reveal className="mt-10"><LotPlan selected={[active]} onSelect={setActive} label="Parts of a city lot" /></Reveal>
+        <div aria-live="polite" className="mt-6 grid items-center gap-x-10 gap-y-3 md:grid-cols-[auto_1fr_auto]">
+          <h3 className="text-title">{z.name}</h3>
+          <p className="max-w-2xl">{z.text}</p>
+          <Link to={`/services/${s.slug}`} className="btn-ox">{s.name} <ArrowRight aria-hidden="true" /></Link>
+        </div>
       </div>
     </section>
   );
@@ -173,21 +91,16 @@ function LawnYear() {
 
 function Process() {
   return (
-    <section aria-labelledby="process-title" className="py-20 md:py-28">
-      <div className="frame">
-        <SectionHead eyebrow="How it starts" id="process-title" title="From first call to a regular day on the route." align="center" />
-        <ol className="ticket mt-14 grid overflow-hidden rounded-[26px] bg-bay text-butter md:grid-cols-4" style={{ '--notch': '18px' }}>
+    <section aria-labelledby="process-title" className="on-dark py-20 lg:py-28">
+      <div className="wrap">
+        <h2 id="process-title" className="max-w-4xl text-headline">From first call to latched gate</h2>
+        <ol className="relative mt-14 grid gap-10 xl:grid-cols-4 xl:gap-8">
+          <span aria-hidden="true" className="absolute bottom-8 left-[13px] top-3 w-2.5 rounded-full bg-grass xl:bottom-auto xl:left-0 xl:right-0 xl:top-[13px] xl:h-2.5 xl:w-auto" />
           {process.map((p, i) => (
-            <Reveal as="li" key={p.n} delay={i * 90} className="relative p-7 lg:p-9">
-              {i > 0 && (
-                <span aria-hidden="true" className="absolute inset-x-7 top-0 text-mist md:inset-x-auto md:inset-y-6 md:left-0 md:top-6">
-                  <span className="perf block md:hidden" />
-                  <span className="perf-y hidden md:block" />
-                </span>
-              )}
-              <span className="num block text-[2.6rem] leading-none text-dandelion">{p.n}</span>
-              <h3 className="mt-5 font-sans text-[1.2rem] font-bold">{p.title}</h3>
-              <p className="mt-2 text-mist">{p.text}</p>
+            <Reveal as="li" key={p.title} delay={i * 90} className="relative pl-16 xl:pl-0 xl:pt-16">
+              <span aria-hidden="true" className="absolute left-0 top-0 h-9 w-9 rounded-full border-[8px] border-chalk bg-oxblood" />
+              <h3 className="text-[2rem]">{p.title}</h3>
+              <p className="mt-3 max-w-md text-rose">{p.text}</p>
             </Reveal>
           ))}
         </ol>
@@ -197,55 +110,30 @@ function Process() {
 }
 
 function GalleryTeaser() {
-  const picks = [gallery[1], gallery[2], gallery[5], gallery[7]];
+  const row = 'flex gap-3 sm:gap-5';
+  const pic = (ph, grow, extra = '') => <Img {...ph} sizes="(min-width:1024px) 40vw, 60vw" className={`h-36 min-w-0 rounded-full sm:h-56 xl:h-64 ${grow} ${extra}`} />;
   return (
-    <section aria-labelledby="gallery-title" className="pb-20 md:pb-28">
-      <div className="frame grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:items-center">
-        <div>
-          <SectionHead eyebrow="Gallery" id="gallery-title" title="What finished looks like." intro="Edges cut square, beds at the right depth, nothing left on the walk. The standard every visit is held to." />
-          <ArrowLink to="/gallery" className="mt-8 text-clover hover:text-bay">
-            Browse the gallery
-          </ArrowLink>
-        </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {picks.map((g, i) => (
-            <Reveal
-              key={g.src}
-              delay={i * 80}
-              className={`ticket-v overflow-hidden rounded-[20px] ${i === 0 ? 'col-span-2 row-span-2 sm:col-span-2' : ''} ${i === 3 ? 'col-span-2 sm:col-span-3' : ''}`}
-              style={{ '--notch': '10px' }}
-            >
-              <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, 50vw" className={`h-full w-full ${i === 0 ? 'aspect-[4/3] sm:aspect-auto' : i === 3 ? 'aspect-[16/7]' : 'aspect-square'}`} />
-            </Reveal>
-          ))}
-        </div>
+    <section aria-labelledby="gallery-title" className="overflow-hidden py-20 lg:py-28">
+      <Reveal className="grid gap-3 sm:gap-5">
+        <div className={`${row} -ml-16`}>{pic(photos.gableHouse, 'flex-[1.6]')}{pic(photos.coneflowers, 'flex-1')}{pic(photos.mapleGrass, 'flex-[0.7] basis-0', 'hidden sm:block')}</div>
+        <div className={`${row} -mr-16`}>{pic(photos.hydrangeaPath, 'flex-[0.7]')}{pic(photos.shrubRow, 'flex-[1.5]')}{pic(photos.cottage, 'flex-[1.2]', 'hidden sm:block')}</div>
+      </Reveal>
+      <div className="wrap mt-10 flex flex-wrap items-end justify-between gap-6">
+        <h2 id="gallery-title" className="max-w-2xl text-headline">Know what you like when you see it?</h2>
+        <Link to="/gallery" className="btn-ox">Browse the gallery <ArrowRight aria-hidden="true" /></Link>
       </div>
     </section>
   );
 }
 
 function FaqTeaser() {
-  const items = faqGroups.flatMap((g) => g.items).filter((i) => i.teaser);
   return (
-    <section aria-labelledby="faq-title" className="on-dark relative overflow-hidden py-20 md:py-28">
-      <Spray className="pointer-events-none absolute -left-12 bottom-0 h-72 w-72 opacity-20" arcs={6} />
-      <div className="frame relative grid gap-12 lg:grid-cols-[0.85fr_1.4fr]">
-        <div>
-          <SectionHead dark eyebrow="Questions" id="faq-title" title="Asked on nearly every walk-through." />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/faq" className="btn-primary">
-              All questions <ArrowRight className="arrow" aria-hidden="true" />
-            </Link>
-            <Link to="/contact" className="btn-ghost text-butter hover:bg-butter hover:text-bay">
-              Ask your own
-            </Link>
-          </div>
-        </div>
-        <div className="grid gap-3">
-          {items.map((it, i) => (
-            <AccordionItem key={it.q} q={it.q} a={it.a} dark defaultOpen={i === 0} />
-          ))}
-        </div>
+    <section aria-labelledby="faq-title" className="on-chalk grid xl:grid-cols-[1fr_1.4fr]">
+      <div className="relative h-72 xl:h-auto"><Img {...photos.porch} sizes="(min-width:1280px) 35vw, 100vw" className="absolute inset-0 h-full w-full rounded-b-[9rem] object-[50%_70%] xl:rounded-b-none xl:rounded-r-full" /></div>
+      <div className="px-5 py-16 sm:px-8 xl:px-16 xl:py-28">
+        <h2 id="faq-title" className="text-headline">Asked over the fence</h2>
+        <div className="mt-8">{homeFaqs.map((f, i) => <AccordionItem key={f.q} {...f} defaultOpen={i === 0} />)}</div>
+        <Link to="/faq" className="link mt-8 inline-block">Read every question</Link>
       </div>
     </section>
   );
@@ -254,20 +142,22 @@ function FaqTeaser() {
 export default function Home() {
   return (
     <>
-      <Seo
-        description="NancyKJ LLC: lawn care in Sandusky, Ohio. Mowing and trimming, spring and fall cleanups, core aeration and overseeding, shrub shaping, mulch beds and lawn repair, each done in its season."
-        type="website"
-      />
+      <Seo description={site.description} />
       <Hero />
-      <ServicesBento />
-      <LawnYear />
+      <ServiceLine />
+      <Lot />
       <Process />
       <GalleryTeaser />
       <FaqTeaser />
-      <CtaBand
-        title="Get the lawn on a calendar before spring does it for you."
-        text="Tell us about the yard and we’ll take a free look, then send a quote laid out season by season."
-      />
+      <section aria-labelledby="cta-title" className="bg-grass py-20 lg:py-28">
+        <div className="wrap grid items-end gap-8 xl:grid-cols-[1.5fr_1fr]">
+          <h2 id="cta-title" className="text-poster">Which part of the yard bugs you most?</h2>
+          <div>
+            <p className="max-w-md text-[1.2rem]">Point to it on the plan, answer a few questions and we will come and take a look.</p>
+            <div className="mt-6 flex flex-wrap gap-3"><QuoteLink className="btn-ox">Start a quote</QuoteLink><CallButton /></div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
