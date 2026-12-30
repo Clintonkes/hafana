@@ -83,13 +83,12 @@ export const site = {
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
-    // one build works at https://clintonkes.github.io/hafana/ and at the root
-    // of a custom domain.
+    // one build works at the custom domain and at https://clintonkes.github.io/hafana/.
     repoBase: 'hafana',
     githubUrl: 'https://clintonkes.github.io/hafana',
-    // Canonical origin once a custom domain exists, e.g. 'https://example.com'.
-    // Empty: the github.io URL is used. CUSTOM_DOMAIN overrides it at build time.
-    domain: '',
+    // Canonical origin for meta tags, JSON-LD and the sitemap. The domain itself
+    // is attached in the repository's Pages settings; DNS is at Namecheap.
+    domain: 'https://hafanallc.com',
   },
 };
 

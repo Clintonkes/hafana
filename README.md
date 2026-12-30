@@ -56,4 +56,7 @@ npm run build      # outputs dist/
 
 ## Deploy
 
-GitHub Pages serves the site at https://clintonkes.github.io/hafana/. The same build works at the root of a custom domain: set the repo variable `CUSTOM_DOMAIN`, or `site.deploy.domain` in `src/config/site.js`.
+The site is served by GitHub Pages at https://hafanallc.com. The old https://clintonkes.github.io/hafana/ address redirects there.
+
+- **Domain:** attached under the repository's Settings > Pages. DNS is at Namecheap: four `A` records for `hafanallc.com` pointing to GitHub, and a `CNAME` for `www` pointing to `clintonkes.github.io`.
+- **Canonical URLs, Open Graph, structured data and sitemap** use `site.deploy.domain` in `src/config/site.js`.
