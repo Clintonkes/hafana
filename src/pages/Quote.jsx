@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import Seo from '@/components/Seo';
-import LotPlan from '@/components/LotPlan';
 import { ErrorText, Field } from '@/components/ui';
+import Img from '@/components/Img';
 import { site } from '@/config/site';
+import { photos } from '@/data/photos';
 import { zones } from '@/data/content';
 import { serviceBySlug, services } from '@/data/services';
 import { fieldAria } from '@/lib/fieldAria';
 import { submitForm } from '@/lib/submitForm';
 import { formatPhone, isEmail, isPhone, required } from '@/lib/validate';
 
-const STEPS = ['The lot', 'The grass', 'The work', 'You', 'Check'];
+const STEPS = ['Yard', 'Grass', 'Work', 'You', 'Review'];
 const OPTIONS = {
   property: ['House', 'Two- to six-flat', 'Townhouse or row house', 'Condo or larger building'],
   height: ['Short and tidy', 'Ankle high', 'Shin high or more', 'Mostly bare soil'],
@@ -54,7 +55,7 @@ function Picks({ name, legend, options, value, onChange, error, multi = false, c
 function validate(step, v) {
   const e = {};
   if (step === 0) {
-    if (!v.zones.length) e.zones = 'Tap at least one part of the lot.';
+    if (!v.zones.length) e.zones = 'Choose at least one part of the yard.';
     if (!v.property) e.property = 'Choose the kind of property.';
   }
   if (step === 1) {
@@ -78,7 +79,7 @@ function validate(step, v) {
 }
 
 const summaryRows = (v) => [
-  ['Lot', [v.property, v.zones.map((z) => zoneName[z]).join(', ')], 0],
+  ['Yard', [v.property, v.zones.map((z) => zoneName[z]).join(', ')], 0],
   ['Grass', [v.height, v.light, v.access, v.issues.join(', ')], 1],
   ['Work', [v.services.map((s) => serviceBySlug[s].name).join(', '), v.rhythm, v.start], 2],
   ['You', [v.name, [v.street, v.zip].filter(Boolean).join(', '), v.phone, v.email], 3],
@@ -116,7 +117,7 @@ export default function Quote() {
   useEffect(() => {
     if (!Object.values(errors).some(Boolean) || !formRef.current?.dataset.check) return;
     delete formRef.current.dataset.check;
-    const bad = formRef.current.querySelector('[aria-invalid="true"], fieldset[aria-describedby] input, [data-invalid] button');
+    const bad = formRef.current.querySelector('[aria-invalid="true"], fieldset[aria-describedby] input');
     bad?.focus();
   }, [errors]);
 
@@ -139,7 +140,7 @@ export default function Quote() {
     }
   };
 
-  const seo = <Seo title="Get a quote" description="Plan your yard in five short steps: tap the parts of your lot, describe the grass, choose the work and ask Hafana LLC for a price." />;
+  const seo = <Seo title="Get a quote" description="Plan your yard in five short steps: choose the parts that need work, describe the grass, choose the work and ask Hafana LLC for a price." />;
   const text = (k, label, extra = {}, cls = '') => (
     <Field id={k} label={label} error={errors[k]} className={cls}>
       <input className="input" value={v[k]} onChange={(e) => set(k, extra.format ? extra.format(e.target.value) : e.target.value)} type={extra.type || 'text'} inputMode={extra.inputMode} autoComplete={extra.autoComplete} {...fieldAria(k, errors[k])} />
@@ -148,49 +149,41 @@ export default function Quote() {
 
   if (status === 'sent') {
     return (
-      <section className="min-h-[80vh] bg-grass py-16">
+      <section className="lg:grid lg:min-h-[80vh] lg:grid-cols-[1fr_1.5fr]">
         {seo}
-        <div className="wrap">
-          <h1 ref={headRef} tabIndex={-1} className="text-poster outline-none">Your plan is ready, {v.name.trim().split(' ')[0]}</h1>
-          <p className="mt-6 max-w-xl text-[1.2rem]">Reference <strong>{reference}</strong>. The next step is a look at the yard, and we will use {v.phone} to arrange it.</p>
-          <dl className="mt-10 grid gap-6 rounded-[2.5rem] bg-chalk p-7 sm:grid-cols-2 sm:p-10">
-            {summaryRows(v).map(([h, lines]) => <div key={h}><dt className="font-display text-2xl font-bold uppercase leading-none">{h}</dt><dd className="mt-2 break-words text-muted">{lines.map((l) => <span key={l} className="block">{l}</span>)}</dd></div>)}
+        <Img {...photos.brickHouse} sizes="(min-width:1024px) 40vw, 100vw" className="h-60 w-full lg:h-full" />
+        <div className="px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
+          <h1 ref={headRef} tabIndex={-1} className="text-poster outline-none">Thank you, {v.name.trim().split(' ')[0]}</h1>
+          <p className="mt-5 max-w-xl text-[1.15rem] text-muted">Your reference is <strong className="text-graphite">{reference}</strong>. The next step is a look at the yard, and we will use {v.phone} to arrange it.</p>
+          <dl className="mt-9 grid gap-7 bg-paper p-7 sm:grid-cols-2 lg:p-9">
+            {summaryRows(v).map(([h, lines]) => <div key={h}><dt className="font-display text-[1.35rem]">{h}</dt><dd className="mt-1 break-words text-muted">{lines.map((l) => <span key={l} className="block">{l}</span>)}</dd></div>)}
           </dl>
-          <div className="mt-8 flex flex-wrap gap-3"><Link to="/" className="btn-ox">Back to home</Link><Link to="/blog" className="btn-line">Read field notes</Link></div>
+          <div className="mt-7 flex flex-wrap gap-3"><Link to="/" className="btn-brick">Back to home</Link><Link to="/blog" className="btn-line">Read the journal</Link></div>
         </div>
       </section>
     );
   }
 
   return (
-    <div className="wrap py-10 lg:py-14">
+    <div className="wrap py-12 lg:py-16">
       {seo}
-      <h1 className="text-headline">Plan your yard</h1>
-      {/* Progress: a five-stop line */}
-      <div role="progressbar" aria-label="Quote progress" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 5: ${STEPS[step]}`} className="relative mt-8">
-        <div className="absolute inset-x-[10%] top-[10px] h-2.5 rounded-full bg-blush"><div className="h-full rounded-full bg-grass transition-[width] duration-500" style={{ width: `${step * 25}%` }} /></div>
-        <ol aria-hidden="true" className="relative grid grid-cols-5 text-center">
-          {STEPS.map((s, i) => (
-            <li key={s} className={`text-[0.88rem] font-bold sm:text-[1rem] ${i <= step ? '' : 'text-muted'}`}>
-              <span className={`mx-auto mb-2 block h-[30px] w-[30px] rounded-full border-[7px] ${i < step ? 'border-oxblood bg-grass' : i === step ? 'border-oxblood bg-chalk' : 'border-[#C99A9B] bg-petal'}`} />
-              {s}
-            </li>
-          ))}
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3"><h1 className="text-poster">Request a quote</h1><p className="pb-2 text-muted">Step {step + 1} of 5</p></div>
+      {/* Progress: five bricks */}
+      <div role="progressbar" aria-label="Quote progress" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 5: ${STEPS[step]}`} className="mt-7">
+        <ol aria-hidden="true" className="grid grid-cols-5 gap-1.5">
+          {STEPS.map((s, i) => <li key={s} className={`text-[0.9rem] sm:text-[1rem] ${i === step ? 'font-semibold' : 'text-muted'}`}><span className={`mb-2 block h-5 transition-colors duration-500 ${i <= step ? 'bg-brick' : 'bg-rule'}`} />{s}</li>)}
         </ol>
       </div>
 
-      <div className="mt-10 grid items-start gap-8 2xl:grid-cols-[1fr_320px]">
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_340px] lg:gap-14">
         <form ref={formRef} noValidate onSubmit={submit} className="min-w-0">
           <h2 ref={headRef} tabIndex={-1} className="text-title outline-none">
-            {['Which parts of the lot need us?', 'What is the grass like today?', 'What would you like done?', 'Where is it, and who are you?', 'Does this look right?'][step]}
+            {['Which parts of the yard need work?', 'What is the grass like today?', 'What would you like done?', 'Where is it, and who are you?', 'Does this look right?'][step]}
           </h2>
           <div key={step} className="mt-7 grid animate-fade gap-8">
             {step === 0 && (
               <>
-                <div data-invalid={errors.zones ? '' : undefined}>
-                  <LotPlan selected={v.zones} onSelect={(id) => set('zones', v.zones.includes(id) ? v.zones.filter((x) => x !== id) : [...v.zones, id])} label="Parts of the lot. Choose all that apply." />
-                  <ErrorText id="zones-error">{errors.zones}</ErrorText>
-                </div>
+                <Picks multi name="zones" legend="Choose all that apply" options={zones.map((z) => [z.id, z.name])} value={v.zones} onChange={(x) => set('zones', x)} error={errors.zones} cols="sm:grid-cols-2 lg:grid-cols-3" />
                 <Picks name="property" legend="What kind of property is it?" options={OPTIONS.property} value={v.property} onChange={(x) => set('property', x)} error={errors.property} />
               </>
             )}
@@ -220,10 +213,10 @@ export default function Quote() {
               </div>
             )}
             {step === 4 && (
-              <dl className="on-chalk grid rounded-[2rem] px-6 sm:px-9">
+              <dl className="grid bg-paper px-6 sm:px-9">
                 {summaryRows(v).map(([h, lines, i]) => (
-                  <div key={h} className="grid grid-cols-[1fr_auto] gap-x-4 border-b-2 border-oxblood/15 py-6 last:border-0 sm:grid-cols-[8rem_1fr_auto]">
-                    <dt className="font-display text-[1.7rem] font-bold uppercase leading-none">{h}</dt>
+                  <div key={h} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-rule py-6 last:border-0 sm:grid-cols-[8rem_1fr_auto]">
+                    <dt className="font-display text-[1.4rem] leading-tight">{h}</dt>
                     <dd className="order-3 col-span-2 mt-2 min-w-0 break-words sm:order-none sm:col-span-1 sm:mt-0">{lines.map((l) => <span key={l} className="block">{l}</span>)}{i === 3 && v.notes.trim() && <span className="block text-muted">{v.notes}</span>}</dd>
                     <dd><button type="button" onClick={() => go(i)} className="link min-h-[32px]" aria-label={`Change ${h}`}>Change</button></dd>
                   </div>
@@ -234,25 +227,20 @@ export default function Quote() {
           {status === 'failed' && <p role="alert" className="error">That did not go through. Please try again or call {site.phoneDisplay}.</p>}
           <div className="mt-9 flex flex-wrap gap-3">
             {step > 0 && <button type="button" onClick={() => go(step - 1)} disabled={status === 'sending'} className="btn-line"><ArrowLeft aria-hidden="true" /> Back</button>}
-            <button type="submit" disabled={status === 'sending'} className="btn-grass">
-              {status === 'sending' ? <><Loader2 className="animate-spin" aria-hidden="true" /> Sending</> : step === 4 ? 'Send my plan' : <>Next: {STEPS[step + 1]} <ArrowRight aria-hidden="true" /></>}
+            <button type="submit" disabled={status === 'sending'} className="btn-brick">
+              {status === 'sending' ? <><Loader2 className="animate-spin" aria-hidden="true" /> Sending</> : step === 4 ? 'Send request' : <>Next: {STEPS[step + 1]} <ArrowRight aria-hidden="true" /></>}
             </button>
           </div>
         </form>
 
         {step < 4 && (
-          <aside aria-label="Your plan so far" className="on-dark rounded-[2.5rem] p-7 2xl:sticky 2xl:top-10">
-            <h2 className="text-[1.9rem]">Your plan so far</h2>
-            <ol className="relative mt-6 grid gap-6 sm:grid-cols-2 2xl:grid-cols-1">
-              <span aria-hidden="true" className="absolute bottom-6 left-[7px] top-2 hidden w-2 rounded-full bg-grass 2xl:block" />
+          <aside aria-label="Your request so far" className="on-lake p-7 lg:sticky lg:top-28">
+            <h2 className="text-title">Your request</h2>
+            <dl className="mt-4">
               {summaryRows(v).map(([h, lines]) => (
-                <li key={h} className="relative min-w-0 pl-10">
-                  <span aria-hidden="true" className={`absolute left-0 top-0 h-[22px] w-[22px] rounded-full border-[5px] border-chalk ${lines.length ? 'bg-grass' : 'bg-oxblood'}`} />
-                  <h3 className="text-[1.3rem]">{h}</h3>
-                  <div className="mt-1 break-words text-[0.98rem] text-rose">{lines.length ? lines.map((l) => <p key={l}>{l}</p>) : <p>Nothing yet</p>}</div>
-                </li>
+                <div key={h} className="border-t border-white/30 py-4"><dt className="font-display text-[1.2rem]">{h}</dt><dd className="mt-1 min-w-0 break-words text-[0.98rem] text-ash">{lines.length ? lines.map((l) => <span key={l} className="block">{l}</span>) : 'Nothing yet'}</dd></div>
               ))}
-            </ol>
+            </dl>
           </aside>
         )}
       </div>

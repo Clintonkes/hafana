@@ -39,7 +39,7 @@ export function MobileCallButton() {
   return (
     <a
       href={site.phoneHref}
-      className={`btn-grass fixed bottom-4 left-4 z-40 border-[3px] border-oxblood md:hidden ${show ? '' : 'invisible'}`}
+      className={`btn-brick fixed bottom-4 left-4 z-40 shadow-lg md:hidden ${show ? '' : 'invisible'}`}
       aria-label={`Call ${site.shortName} at ${site.phoneDisplay}`}
     >
       <Phone aria-hidden="true" /> Call
@@ -57,7 +57,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }}
       aria-label="Back to top"
-      className={`fixed bottom-4 right-4 z-40 grid h-[72px] w-[48px] place-items-center rounded-full border-[3px] border-oxblood bg-chalk text-oxblood transition-colors hover:bg-grass md:bottom-7 md:right-7 ${show ? '' : 'invisible'}`}
+      className={`fixed bottom-4 right-4 z-40 grid h-[52px] w-[52px] place-items-center bg-graphite text-paper shadow-lg transition-colors hover:bg-brick md:bottom-7 md:right-7 ${show ? '' : 'invisible'}`}
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
@@ -69,13 +69,13 @@ export function CookieBanner() {
   const [choice, setChoice] = useStoredState('hafana-cookies-v1', null);
   if (choice) return null;
   return (
-    <section aria-label="Cookie notice" className="fixed bottom-3 left-3 right-3 z-[60] animate-rise rounded-[2rem] border-[3px] border-oxblood bg-chalk p-5 sm:right-auto sm:max-w-md lg:bottom-6 lg:left-[16.5rem]">
+    <section aria-label="Cookie notice" className="fixed inset-x-0 bottom-0 z-[60] flex animate-rise flex-wrap items-center justify-between gap-4 border-t-4 border-brick bg-paper px-5 py-4 shadow-[0_-10px_40px_rgba(28,32,34,0.18)] sm:px-8">
       <p className="text-[1rem]">
         We save a few settings on your device, such as closing this note. There are no ads and no tracking.
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setChoice('accepted')} className="btn-ox !min-h-[46px] !px-6">Accept</button>
-        <button type="button" onClick={() => setChoice('essential')} className="btn-line !min-h-[46px] !px-5">Essential only</button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => setChoice('accepted')} className="btn-brick">Accept</button>
+        <button type="button" onClick={() => setChoice('essential')} className="btn-line">Essential only</button>
       </div>
     </section>
   );

@@ -9,38 +9,31 @@ export default {
     extend: {
       colors: {
         ...site.colors,
-        // Tints derived from the five brand colours. Text pairings pass WCAG AA.
-        'ox-2': '#521A2D', // raised surfaces on oxblood
-        rose: '#E8BFC1', // secondary text on oxblood
-        muted: '#6A3F4C', // secondary text on petal and chalk
-        blush: '#EFC8C3', // hairlines and quiet panels on petal
-        'grass-deep': '#93C41F', // grass hover
-        sprout: '#E3F1BE', // pale grass panels
-        alert: '#A81414',
+        // Supporting tints. Text pairings pass WCAG AA.
+        muted: '#4B5254', // secondary text on limestone and paper
+        ash: '#C3CBCC', // secondary text on graphite and lake
+        rule: '#C4C8C2', // hairlines on light
+        'brick-deep': '#8C2814', // brick hover
+        alert: '#A3130B',
       },
       fontFamily: {
-        display: [`"${site.fonts.display}"`, '"Arial Narrow"', 'Impact', 'sans-serif'],
+        display: [`"${site.fonts.display}"`, 'Optima', 'Georgia', 'serif'],
         sans: [`"${site.fonts.body}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        poster: ['clamp(3.05rem, 9.2vw, 9.5rem)', { lineHeight: '0.86' }],
-        headline: ['clamp(2.9rem, 6.2vw, 6.25rem)', { lineHeight: '0.89' }],
-        title: ['clamp(2.2rem, 3.7vw, 3.6rem)', { lineHeight: '0.95' }],
+        poster: ['clamp(2.6rem, 5.6vw, 5.5rem)', { lineHeight: '1.04', letterSpacing: '-0.015em' }],
+        headline: ['clamp(2.1rem, 4vw, 3.75rem)', { lineHeight: '1.08', letterSpacing: '-0.01em' }],
+        title: ['clamp(1.6rem, 2.3vw, 2.15rem)', { lineHeight: '1.18' }],
       },
-      spacing: { rail: '15rem' },
       keyframes: {
-        rise: { from: { opacity: '0', transform: 'translateY(18px)' }, to: { opacity: '1', transform: 'none' } },
+        rise: { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'none' } },
         fade: { from: { opacity: '0' }, to: { opacity: '1' } },
-        depart: {
-          '0%': { transform: 'translateX(-100%)' },
-          '55%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
+        lay: { '0%': { clipPath: 'inset(0 100% 0 0)' }, '60%': { clipPath: 'inset(0 0 0 0)', opacity: '1' }, '100%': { opacity: '0' } },
       },
       animation: {
         rise: 'rise 0.6s cubic-bezier(0.2,0.8,0.2,1) both',
-        fade: 'fade 0.25s ease-out both',
-        depart: 'depart 0.95s cubic-bezier(0.6,0,0.2,1) both',
+        fade: 'fade 0.35s ease-out both',
+        lay: 'lay 0.9s steps(14, end) both',
       },
     },
   },

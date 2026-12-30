@@ -4,16 +4,15 @@ Marketing site for **Hafana LLC**, a lawn care company at 4838 N Sheridan Rd, Ch
 
 Frontend only: React 18, Vite, React Router, Tailwind CSS, react-helmet-async and lucide-react. GitHub Pages deploys it from `.github/workflows/frontend.yml` on every push to `main`.
 
-## Design system: "the Hafana line"
+## Design system: greystone, brick and grass
 
 | | |
 | --- | --- |
-| Identity | A lawn round drawn like a Chicago transit route, for narrow city lots: parkway, front, gangway, back, alley |
-| Palette | Oxblood `#3A0D1D` (ink, rail) · Petal `#F7DFDB` (canvas) · Chalk `#FFF8F5` (cards) · Moss `#3E5622` (secondary) · **Grass `#A6D92F`** (the bold accent; always oxblood text on it). Tints are in `tailwind.config.js` |
-| Type | Big Shoulders (display, drawn for the City of Chicago) + Albert Sans (body) |
-| Layout | Split · side-rail navigation · typographic hero with photo windows in the headline · pill shapes |
-| Motif | The route line and station ring: logo, rail, service list, process, timetable, quote progress, page transition, map and 404 |
-| Signature pieces | `LotPlan.jsx`, an interactive 25 × 125 ft lot (home and quote), and `Timetable.jsx`, the season chart (services) |
+| Identity | Calm and photo-led, after Chicago greystones and brick-edged lawns |
+| Palette | Graphite `#1C2022` · Limestone `#E6E7E3` (canvas) · Paper `#FFFFFF` · Lake `#2F4A55` · **Brick `#B0361F`** (the bold accent) |
+| Type | Marcellus (display) + Red Hat Text (body) |
+| Layout | Full-bleed photos with inset panels · top bar navigation · square corners |
+| Motif | Running-bond brickwork: logo, footer course, gallery wall, quote progress, page transition, loader and 404 |
 
 Photos are Pexels images hot-linked from `images.pexels.com`. When the site was built, each was viewed, matched to its alt text, and checked to be unused by every other project in the workspace. They are stock photos, so gallery captions describe ideas and do not claim to show Hafana's own jobs.
 
@@ -22,16 +21,16 @@ Photos are Pexels images hot-linked from `images.pexels.com`. When the site was 
 | What | File |
 | --- | --- |
 | Business details, colours, fonts, nav, hours, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
-| Services and their seasons | `src/data/services.js` |
-| Lot zones, process, values, FAQ, gallery | `src/data/content.js` |
+| Services | `src/data/services.js` |
+| Yard areas, process, values, FAQ, gallery | `src/data/content.js` |
 | Photos | `src/data/photos.js` |
-| Field notes (articles) | `src/data/posts.jsx` |
+| Journal (articles) | `src/data/posts.jsx` |
 | Form submission | `src/lib/submitForm.js` |
 
 ## Forms
 
-- **Quote** (`/quote`): five steps with a tappable lot plan, progress line, live summary, validation and confirmation. `?service=<slug>` preselects a service.
-- **Contact** (`/contact`): a three-field note beside the phone number, map and hours.
+- **Quote** (`/quote`): five steps, progress bar, live summary, validation and confirmation. `?service=<slug>` preselects a service.
+- **Contact** (`/contact`): contact details and hours, with a three-field note set over the map.
 
 Both call `submitForm()`, which is a **placeholder**: it waits about a second and resolves. Nothing is sent or stored. Replace its body with a `fetch()` to a form service and keep the return shape `{ reference }`.
 

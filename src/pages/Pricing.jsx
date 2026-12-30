@@ -22,60 +22,29 @@ export default function Pricing() {
   return (
     <>
       <Seo title="How pricing works" description="How Hafana LLC prices lawn care in Chicago: one visit, a regular round or a project, and what makes a quote go up or down." />
-      <header className="wrap grid items-end gap-8 pt-12 lg:pt-16 xl:grid-cols-[1.4fr_1fr]">
-        <h1 className="text-poster">Priced by the yard you have</h1>
-        <p className="max-w-lg pb-2 text-[1.2rem]">Two lots the same size can be very different jobs, so we look first and price second. Here is how it works.</p>
+      <header className="relative lg:flex lg:min-h-[520px] lg:items-center">
+        <Img {...photos.roofPlan} priority sizes="(min-width:1024px) 55vw, 100vw" className="h-64 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[55%]" />
+        <div className="relative bg-limestone px-5 py-12 sm:px-8 lg:w-[56%] lg:py-16 lg:pl-12 lg:pr-14 2xl:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]"><h1 className="text-poster">A fair price starts with a proper look</h1><p className="mt-6 max-w-xl text-[1.15rem] text-muted">Two yards the same size can be very different jobs. We see yours first, then give you a written price with each job on its own line.</p></div>
       </header>
-      <section aria-labelledby="compare" className="wrap py-14 lg:py-20">
-        <h2 id="compare" className="text-title">Three ways to book</h2>
-        {/* Table from 768px up */}
-        <div className="on-chalk mt-8 hidden overflow-hidden rounded-[2.5rem] md:block">
-          <table className="w-full table-fixed border-collapse text-left">
+      <section aria-labelledby="compare" className="bg-paper py-16 lg:py-24">
+        <div className="wrap">
+          <h2 id="compare" className="text-headline">Three ways to work with us</h2>
+          <table className="mt-10 hidden w-full table-fixed border-collapse text-left md:table">
             <caption className="sr-only">Comparison of one visit, a regular round and a project</caption>
-            <thead>
-              <tr className="bg-oxblood text-chalk">
-                <th scope="col" className="w-[19%] p-6"><span className="sr-only">Detail</span></th>
-                {ways.map((w) => <th key={w} scope="col" className="p-6 font-display text-[1.9rem] font-extrabold uppercase leading-none">{w}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([h, ...cells]) => (
-                <tr key={h} className="border-t-2 border-oxblood/15 align-top">
-                  <th scope="row" className="p-6 font-bold">{h}</th>
-                  {cells.map((c, i) => <td key={c} className={`p-6 ${i === 1 ? 'bg-sprout' : ''}`}>{c}</td>)}
-                </tr>
-              ))}
-            </tbody>
+            <thead><tr><th scope="col" className="w-[18%]"><span className="sr-only">Detail</span></th>{ways.map((w, i) => <th key={w} scope="col" className={`border-t-8 p-6 font-display text-title font-normal ${i === 1 ? 'border-brick bg-limestone' : 'border-graphite'}`}>{w}</th>)}</tr></thead>
+            <tbody>{rows.map(([h, ...cells]) => <tr key={h} className="border-t border-rule align-top"><th scope="row" className="py-5 pr-4 font-semibold">{h}</th>{cells.map((c, i) => <td key={c} className={`px-6 py-5 text-muted ${i === 1 ? 'bg-limestone' : ''}`}>{c}</td>)}</tr>)}</tbody>
           </table>
-        </div>
-        <div className="mt-8 grid gap-5 md:hidden">
-          {ways.map((w, i) => (
-            <div key={w} className="on-chalk rounded-[2rem] p-6">
-              <h3 className="text-[2.1rem]">{w}</h3>
-              <dl className="mt-4 grid gap-4">{rows.map((r) => <div key={r[0]}><dt className="font-bold">{r[0]}</dt><dd className="text-muted">{r[i + 1]}</dd></div>)}</dl>
-            </div>
-          ))}
+          <div className="mt-8 grid gap-4 md:hidden">{ways.map((w, i) => <div key={w} className={`border-t-8 bg-limestone p-6 ${i === 1 ? 'border-brick' : 'border-graphite'}`}><h3 className="text-title">{w}</h3><dl className="mt-4 grid gap-4">{rows.map((r) => <div key={r[0]}><dt className="font-semibold">{r[0]}</dt><dd className="text-muted">{r[i + 1]}</dd></div>)}</dl></div>)}</div>
         </div>
       </section>
-      <section aria-labelledby="factors" className="on-dark grid xl:grid-cols-[1fr_1.5fr]">
-        <div className="relative h-72 xl:h-auto"><Img {...photos.roofPlan} sizes="(min-width:1280px) 35vw, 100vw" className="absolute inset-0 h-full w-full xl:rounded-r-full" /></div>
-        <div className="px-5 py-16 sm:px-8 xl:px-16 xl:py-24">
-          <h2 id="factors" className="text-headline">What we look at</h2>
-          <dl className="mt-10 grid gap-9 md:grid-cols-2">
-            {factors.map(([t, d]) => <Reveal key={t}><dt className="font-display text-[1.9rem] font-bold uppercase leading-none text-grass">{t}</dt><dd className="mt-3 text-rose">{d}</dd></Reveal>)}
-          </dl>
-        </div>
+      <section aria-labelledby="factors" className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.8fr] lg:gap-20 lg:py-28">
+        <h2 id="factors" className="text-headline">What changes the price</h2>
+        <dl>{factors.map(([t, d]) => <Reveal key={t} className="grid gap-2 border-t border-rule py-6 sm:grid-cols-[1fr_1.7fr] sm:gap-8"><dt className="font-display text-[1.45rem] leading-tight">{t}</dt><dd className="text-muted">{d}</dd></Reveal>)}</dl>
       </section>
-      <section className="wrap grid gap-8 py-20 xl:grid-cols-2">
-        <h2 className="text-headline">Want a lower number?</h2>
-        <div>
-          <ul className="stations grid gap-4 text-[1.1rem]">
-            <li>Clear toys, hoses and furniture off the grass before we arrive.</li>
-            <li>Let clippings stay on the lawn. It is better for the soil too.</li>
-            <li>Start before the grass is long. The first cut is the slow one.</li>
-            <li>Choose only the lines you want. Each job on the quote stands alone.</li>
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3"><QuoteLink>Ask for a price</QuoteLink><CallButton /></div>
+      <section className="on-lake py-16 lg:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <div><h2 className="text-headline">Four ways to spend less</h2><div className="mt-7 flex flex-wrap gap-3"><QuoteLink>Ask for a price</QuoteLink><CallButton /></div></div>
+          <ul className="marks grid gap-4 text-[1.1rem]"><li>Clear toys, hoses and furniture off the grass before we arrive.</li><li>Let clippings stay on the lawn. It is better for the soil too.</li><li>Start before the grass is long. The first cut is the slow one.</li><li>Choose only the jobs you want. Each one on the quote stands alone.</li></ul>
         </div>
       </section>
     </>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SproutChart from '@/components/SproutChart';
 import { photos } from './photos';
 
-/** Field notes: metadata plus the article body. */
+/** Journal: metadata plus the article body. */
 export const posts = [
   {
     slug: 'bring-back-your-parkway-strip',
@@ -18,7 +18,7 @@ export const posts = [
         <h2>Why it dies</h2>
         <p>Winter salt washes off the street and dries plant roots. People step out of parked cars onto the same few feet of soil every day. Dogs stop there. The soil packs down until water runs off it, and then nothing you scatter on top will grow.</p>
         <h2>The weekend repair</h2>
-        <ol className="stations">
+        <ol className="marks">
           <li><strong>Flush it.</strong> In spring, soak the strip slowly with a hose a few times. This helps wash salt down past the roots.</li>
           <li><strong>Loosen it.</strong> Work the top two or three inches with a garden fork. Stay shallow near the tree, where the roots sit close to the surface. For any deeper digging, call 811 first so utility lines can be marked.</li>
           <li><strong>Feed it.</strong> Rake in about half an inch of compost.</li>
@@ -51,7 +51,7 @@ export const posts = [
         <SproutChart />
         <p>For a sunny yard, choose a mix led by Kentucky bluegrass with some ryegrass. For the shady side of a building, look for fine fescue near the top of the label.</p>
         <h2>The five-step version</h2>
-        <ol className="stations">
+        <ol className="marks">
           <li>Mow the area short, about two inches, and rake out the dead grass.</li>
           <li>Loosen the surface so you can see soil. Seed lying on thatch will not take.</li>
           <li>Spread at the rate on the bag. Doubling it makes seedlings crowd each other out.</li>

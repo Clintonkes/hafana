@@ -1,9 +1,6 @@
 import { photos } from './photos';
 
-/**
- * The six services. `season` lists runs on the timetable as [start, end] in
- * months, where 0 is January 1 and 12 is December 31.
- */
+/** The six services. */
 export const services = [
   {
     slug: 'mowing',
@@ -11,7 +8,6 @@ export const services = [
     line: 'A steady cut through the growing season, set high enough to keep the lawn thick.',
     photo: photos.mowGarden,
     second: photos.mowerBag,
-    season: [[3.4, 10.6]],
     seasonNote: 'Mid-April to mid-November, following the grass and not the calendar.',
     lead: 'City grass gets less root room and more foot traffic than a suburban acre. The kindest thing you can do for it is cut it often, cut it high and never take too much at once.',
     includes: ['Front, back and side grass cut at about three inches', 'Trimming along fences, steps and garage walls', 'Clippings mulched into the lawn, or bagged when growth is heavy', 'Walks, stoop and gangway blown clean before we go'],
@@ -24,7 +20,6 @@ export const services = [
     line: 'The strip by the curb and every edge you can see from the sidewalk.',
     photo: photos.sidewalk,
     second: photos.streetTrees,
-    season: [[3.6, 9.9]],
     seasonNote: 'Late April through October, with the first edge of the year taking longest.',
     lead: 'The parkway is the hardest-working grass on the block. It takes salt, dogs, car doors and bootprints, and it is the first part of your place that anyone sees.',
     includes: ['Parkway strip mown and trimmed around trees, poles and signs', 'A clean vertical edge along the sidewalk and front walk', 'Grass and weeds cleared out of paving joints along the edge', 'Soil and trimmings swept up, never left in the gutter'],
@@ -35,9 +30,8 @@ export const services = [
     slug: 'seasonal-cleanups',
     name: 'Seasonal cleanups',
     line: 'Winter cleared off in spring, leaves cleared off in fall.',
-    photo: photos.rake,
+    photo: photos.fallStreet,
     second: photos.yardBin,
-    season: [[2.5, 4], [9.4, 11.4]],
     seasonNote: 'Late March and April, then mid-October until the last leaves are down.',
     lead: 'Two days a year make the rest of the year easier. Spring takes off what winter dropped. Fall stops a wet mat of leaves from smothering the grass until March.',
     includes: ['Leaves, sticks and litter raked out of lawn and beds', 'Gangways, window wells and fence lines cleared', 'Dead perennial stems cut back when the timing suits the plant', 'Debris bagged and stacked, or taken away if we agreed that in the quote'],
@@ -50,7 +44,6 @@ export const services = [
     line: 'Bare corners, dog spots and worn paths, brought back to grass.',
     photo: photos.loosenSoil,
     second: photos.shoots,
-    season: [[3.5, 5], [7.5, 9.2]],
     seasonNote: 'Mid-August to late September is best. Spring is the second choice.',
     lead: 'Grass fails for a reason: shade, packed soil, a downspout, a dog with a favorite spot. We look for the reason first, because seed on top of the same problem gives you the same bare patch.',
     includes: ['Dead turf removed and packed soil loosened', 'Compost worked into the top layer where the soil is poor', 'Seed matched to your light, or fresh sod where you need cover sooner', 'A plain watering plan for the first weeks'],
@@ -63,7 +56,6 @@ export const services = [
     line: 'Shrubs shaped to suit the plant, the window behind it and the walk beside it.',
     photo: photos.shrubRow,
     second: photos.loppers,
-    season: [[2, 3.2], [5.2, 8]],
     seasonNote: 'Late winter for hard cuts, June through August for shaping.',
     lead: 'On a narrow lot a hedge that grows a foot is a hedge you have to turn sideways to pass. Regular shaping keeps the walk open and keeps the plant green all the way to the ground.',
     includes: ['Hedges trimmed level, slightly wider at the base', 'Foundation shrubs brought back below the window sills', 'Dead and crossing branches taken out by hand', 'All cuttings raked out of the plant and off the ground'],
@@ -74,9 +66,8 @@ export const services = [
     slug: 'planting-beds',
     name: 'Planting beds',
     line: 'Beds weeded, edged, mulched and planted with things that like Chicago.',
-    photo: photos.hydrangeaWall,
+    photo: photos.brickWalk,
     second: photos.plantingTop,
-    season: [[3.8, 6], [8.3, 9.8]],
     seasonNote: 'Planting in May and June, or September into October.',
     lead: 'A bed three feet deep can carry the whole front of a house. We keep the plant list short, choose for your light, and leave room for things to grow into.',
     includes: ['Weeds pulled with their roots', 'A cut edge between bed and lawn', 'Two to three inches of mulch, kept clear of stems and siding', 'Perennials and shrubs planted to suit sun, shade and street salt'],
@@ -86,4 +77,3 @@ export const services = [
 ];
 
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
-export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

@@ -43,35 +43,34 @@ export const site = {
   ],
 
   announcement: {
-    id: 'parkway-v1',
-    text: 'Parkway strip gone to dust?',
-    linkLabel: 'Here is how to bring it back',
+    id: 'guide-v2',
+    text: 'Worn-out grass by the curb?',
+    linkLabel: 'Read our repair guide',
     href: '/blog/bring-back-your-parkway-strip',
   },
 
   /**
-   * Brand palette: five colours, one bold accent (grass).
-   * Tailwind utilities use these names (bg-petal, text-oxblood, bg-grass…).
+   * Brand palette: five colours, one bold accent (brick).
+   * Tailwind utilities use these names (bg-limestone, text-graphite, bg-brick…).
    */
   colors: {
-    oxblood: '#3A0D1D', // ink: text, side rail, dark sections
-    petal: '#F7DFDB', // canvas: page background
-    chalk: '#FFF8F5', // cards and light sections
-    moss: '#3E5622', // secondary: links and marks on light
-    grass: '#A6D92F', // THE accent: primary buttons and the route line
+    graphite: '#1C2022', // ink: text and dark sections
+    limestone: '#E6E7E3', // canvas: page background
+    paper: '#FFFFFF', // panels
+    lake: '#2F4A55', // secondary: deep blue-grey sections
+    brick: '#B0361F', // THE accent: buttons, marks, the brick pattern
   },
 
-  fonts: { display: 'Big Shoulders', body: 'Albert Sans' },
+  fonts: { display: 'Marcellus', body: 'Red Hat Text' },
 
-  /** Primary navigation: the stops on the side rail, top to bottom. */
+  /** Primary navigation. */
   nav: [
-    { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Gallery', href: '/gallery' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
-    { label: 'Field notes', href: '/blog' },
+    { label: 'Journal', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
 
@@ -104,7 +103,7 @@ export const serviceSlugs = [
   'planting-beds',
 ];
 
-/** Field note slugs, shared with src/data/posts.jsx and the sitemap. */
+/** Journal slugs, shared with src/data/posts.jsx and the sitemap. */
 export const postSlugs = ['bring-back-your-parkway-strip', 'why-late-summer-is-seeding-season'];
 
 /** Every public route, used by the sitemap generator in vite.config.js. */

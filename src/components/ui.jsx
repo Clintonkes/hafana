@@ -21,7 +21,7 @@ export function CallButton({ className = 'btn-line' }) {
   );
 }
 
-export function QuoteLink({ children = 'Get a quote', className = 'btn-grass', to = '/quote' }) {
+export function QuoteLink({ children = 'Get a quote', className = 'btn-brick', to = '/quote' }) {
   return (
     <Link to={to} className={className}>
       {children} <ArrowRight aria-hidden="true" />

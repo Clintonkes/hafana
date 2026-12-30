@@ -34,19 +34,19 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="wrap flex items-center justify-between py-4">
-        <p className="tag bg-grass text-oxblood" aria-live="polite">
+        <p className="bg-brick px-3 py-1.5 text-[0.95rem] font-semibold" aria-live="polite">
           {index + 1} of {items.length} · {item.category}
         </p>
-        <button type="button" data-autofocus onClick={onClose} className="btn-grass !min-h-[46px] !px-5" aria-label="Close photo viewer">
+        <button type="button" data-autofocus onClick={onClose} className="btn-paper" aria-label="Close photo viewer">
           <X aria-hidden="true" /> Close
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="max-h-full max-w-full animate-fade rounded-[2rem] object-contain" />
+        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="max-h-full max-w-full animate-fade object-contain" />
         <button
           type="button"
           onClick={() => onIndex((index - 1 + items.length) % items.length)}
-          className="absolute left-2 top-1/2 grid h-16 w-11 sm:w-12 -translate-y-1/2 place-items-center rounded-full bg-chalk text-oxblood hover:bg-grass sm:left-5"
+          className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center bg-paper text-graphite hover:bg-brick hover:text-paper sm:left-5"
           aria-label="Previous photo"
         >
           <ChevronLeft aria-hidden="true" />
@@ -54,15 +54,15 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
         <button
           type="button"
           onClick={() => onIndex((index + 1) % items.length)}
-          className="absolute right-2 top-1/2 grid h-16 w-11 sm:w-12 -translate-y-1/2 place-items-center rounded-full bg-chalk text-oxblood hover:bg-grass sm:right-5"
+          className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center bg-paper text-graphite hover:bg-brick hover:text-paper sm:right-5"
           aria-label="Next photo"
         >
           <ChevronRight aria-hidden="true" />
         </button>
       </div>
       <div className="wrap py-5">
-        <p className="font-display text-3xl font-extrabold uppercase leading-none">{item.title}</p>
-        <p className="mt-2 max-w-2xl text-rose">{item.caption}</p>
+        <p className="font-display text-3xl leading-tight">{item.title}</p>
+        <p className="mt-2 max-w-2xl text-ash">{item.caption}</p>
       </div>
     </div>,
     document.body,
