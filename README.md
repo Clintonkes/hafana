@@ -60,4 +60,4 @@ npm run preview
 
 ## Deploy
 
-GitHub Pages serves the site at https://clintonkes.github.io/NancyKJ/. Asset paths are relative, the router base is detected at runtime from `site.deploy.repoBase`, and `public/404.html` redirects deep links back to `index.html`. The same build also works at the root of a custom domain: set the repo variable `CUSTOM_DOMAIN` (e.g. `example.com`), or `site.deploy.domain` in `src/config/site.js`.
+GitHub Pages serves the site at https://clintonkes.github.io/hafana/. Asset paths are relative, the router base is detected at runtime from `site.deploy.repoBase`, and `public/404.html` redirects deep links back to `index.html`. The same build also works at the root of a custom domain: set the repo variable `CUSTOM_DOMAIN` (e.g. `example.com`), or `site.deploy.domain` in `src/config/site.js`.

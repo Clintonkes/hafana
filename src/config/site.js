@@ -119,10 +119,10 @@ export const site = {
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
-    // one build works at https://clintonkes.github.io/NancyKJ/ and at the root
+    // one build works at https://clintonkes.github.io/hafana/ and at the root
     // of a custom domain.
-    repoBase: 'NancyKJ',
-    githubUrl: 'https://clintonkes.github.io/NancyKJ',
+    repoBase: 'hafana',
+    githubUrl: 'https://clintonkes.github.io/hafana',
     // Canonical origin for meta tags, Open Graph, JSON-LD and the sitemap once
     // a custom domain exists, e.g. 'https://example.com'. Empty: the github.io
     // URL is used. The CUSTOM_DOMAIN repo variable overrides it at build time.
